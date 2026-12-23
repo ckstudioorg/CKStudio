@@ -17,7 +17,7 @@ const SEO: React.FC = () => {
         first.current = false;
         if (readyMade) return;
         let cancelled = false;
-        import('../lib/seo').then(async ({ getPageMeta, headTags }) => {
+        import('../../lib/seo').then(async ({ getPageMeta, headTags }) => {
             const meta = await getPageMeta(pathname);
             if (cancelled) return;
             document.head.querySelectorAll('[data-seo]').forEach((el) => el.remove());

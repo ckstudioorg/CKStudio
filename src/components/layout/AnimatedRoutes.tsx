@@ -1,29 +1,30 @@
 import React, { lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'motion/react';
-import Header from './layout/Header';
-import Hero from '../sections/Hero';
-import About from '../sections/About';
-import VisionMission from '../sections/VisionMission';
-import Philosophy from '../sections/Philosophy';
-import Services from '../sections/Services';
-import Process from '../sections/Process';
-import WhyUs from '../sections/WhyUs';
-import Portfolio from '../sections/Portfolio';
-import Testimonials from '../sections/Testimonials';
-import Partners from '../sections/Partners';
-import Contact from '../sections/Contact';
-import Footer from './layout/Footer';
-const NotFound = lazy(() => import('../pages/NotFound'));
-const Blog = lazy(() => import('../pages/Blog'));
-const BlogPost = lazy(() => import('../pages/BlogPost'));
-const FAQ = lazy(() => import('../pages/FAQ'));
-const ServicePage = lazy(() => import('../pages/ServicePage'));
-const LegalPage = lazy(() => import('../pages/LegalPage'));
-const Glossary = lazy(() => import('../pages/Glossary'));
-const GlossaryTerm = lazy(() => import('../pages/GlossaryTerm'));
-const Tools = lazy(() => import('../pages/Tools'));
-const Telugu = lazy(() => import('../pages/Telugu'));
+import PageTransition from './PageTransition';
+import Header from './Header';
+import Hero from '../../sections/Hero';
+import About from '../../sections/About';
+import VisionMission from '../../sections/VisionMission';
+import Philosophy from '../../sections/Philosophy';
+import Services from '../../sections/Services';
+import Process from '../../sections/Process';
+import WhyUs from '../../sections/WhyUs';
+import Portfolio from '../../sections/Portfolio';
+import Testimonials from '../../sections/Testimonials';
+import Partners from '../../sections/Partners';
+import Contact from '../../sections/Contact';
+import Footer from './Footer';
+const NotFound = lazy(() => import('../../pages/NotFound'));
+const Blog = lazy(() => import('../../pages/Blog'));
+const BlogPost = lazy(() => import('../../pages/BlogPost'));
+const FAQ = lazy(() => import('../../pages/FAQ'));
+const ServicePage = lazy(() => import('../../pages/ServicePage'));
+const LegalPage = lazy(() => import('../../pages/LegalPage'));
+const Glossary = lazy(() => import('../../pages/Glossary'));
+const GlossaryTerm = lazy(() => import('../../pages/GlossaryTerm'));
+const Tools = lazy(() => import('../../pages/Tools'));
+const Telugu = lazy(() => import('../../pages/Telugu'));
 
 /** Header + page + footer, shared by every page except the home page and 404 */
 const SubPage: React.FC<{ active: string; children: React.ReactNode }> = ({ active, children }) => (
@@ -37,7 +38,6 @@ const SubPage: React.FC<{ active: string; children: React.ReactNode }> = ({ acti
         </div>
     </PageTransition>
 );
-import PageTransition from './PageTransition';
 
 
 const AnimatedRoutes: React.FC = () => {

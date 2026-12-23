@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, StaticRouter, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
-import CustomCursor from './components/CustomCursor';
-import AnimatedRoutes from './components/AnimatedRoutes';
-import WhatsAppWidget from './components/WhatsAppWidget';
-import SEO from './components/SEO';
+import CustomCursor from './components/ui/CustomCursor';
+import AnimatedRoutes from './components/layout/AnimatedRoutes';
+import WhatsAppWidget from './components/ui/WhatsAppWidget';
+import SEO from './components/layout/SEO';
 import { startSmoothScroll, resetScroll, scrollToSection } from './lib/smoothScroll';
 
 // We need a wrapper component to use useLocation inside Router context

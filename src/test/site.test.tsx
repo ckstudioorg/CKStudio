@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
-import SEO from '../components/SEO';
+import SEO from '../components/layout/SEO';
 import BlogPost from '../pages/BlogPost';
 import { articles } from '../content/blog';
 import { getPageMeta } from '../lib/seo';

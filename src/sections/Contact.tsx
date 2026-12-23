@@ -5,7 +5,7 @@ import { revealLines, riseIn, useGsap } from '../lib/motion';
 import { contact, cta, enquiry, getInTouch, whatsappUrl } from '../content/contact';
 import SectionLabel from '../components/ui/SectionLabel';
 import EnquiryForm from '../components/contact/EnquiryForm';
-import { FacebookIcon, InstagramIcon, TwitterIcon, YoutubeIcon } from '../components/SocialIcons';
+import { FacebookIcon, InstagramIcon, TwitterIcon, YoutubeIcon } from '../components/ui/SocialIcons';
 
 const socialIcons: Record<string, React.FC<React.SVGProps<SVGSVGElement>>> = {
     Facebook: FacebookIcon,

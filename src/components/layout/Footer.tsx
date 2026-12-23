@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { gsap, scrollToSection } from '../../lib/smoothScroll';
 import { useGsap } from '../../lib/motion';
 import { contact, footer, whatsappUrl } from '../../content/contact';
-import { FacebookIcon, InstagramIcon, TwitterIcon, YoutubeIcon } from '../SocialIcons';
+import { FacebookIcon, InstagramIcon, TwitterIcon, YoutubeIcon } from '../ui/SocialIcons';
 
 const socialIcons: Record<string, React.FC<React.SVGProps<SVGSVGElement>>> = {
     Facebook: FacebookIcon,

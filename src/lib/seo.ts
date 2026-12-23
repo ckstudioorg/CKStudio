@@ -1,7 +1,7 @@
 /**
  * Search-engine details for every page, in one place.
  * Used twice: at build time (scripts/prerender.mjs writes them into each page's HTML file)
- * and in the browser (components/SEO.tsx updates them when the visitor moves between pages).
+ * and in the browser (components/layout/SEO.tsx updates them when the visitor moves between pages).
  * Article cards come from content/blog.ts; an article's text (for its structured data) is loaded only for its own page.
  */
 import { articleText, articles, coverImage, plainText } from '../content/blog';
