@@ -5,7 +5,7 @@ Everything the designer needs to deliver for https://ckstudio.org (2026 redesign
 - **Prepared for:** CK Studio designer / creative team
 - **Date:** 21 October 2026
 - **Contact:** CK Studio · +91 9700 970 762 · ckstudio.org@gmail.com
-- A formatted copy of this brief (Word + PDF) lives in the project folder: `CK Studio Website Image and Video Brief.docx` / `.pdf`. Keep both in sync when this file changes.
+- A formatted copy of this brief (Word + PDF) is in this folder (`docs/designer/`): `CK Studio Website Image and Video Brief.docx` / `.pdf`. Keep both in sync when this file changes.
 
 ## 1. At a glance
 

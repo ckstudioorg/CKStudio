@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { whatsappUrl as buildWhatsappUrl } from '../content/contact';
+import { whatsappUrl as buildWhatsappUrl } from '../../content/contact';
 
 const WhatsAppWidget: React.FC = () => {
 

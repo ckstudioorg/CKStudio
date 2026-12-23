@@ -40,13 +40,13 @@ Tailwind 4 requires Safari 16.4+, Chrome 111+, or Firefox 128+.
 
 - `src/content/`: all site wording and contact details (edit text here)
 - `src/sections/`: homepage sections
-- `src/pages/`: Blog, article, FAQ, service, legal, and not-found pages
-- `src/components/`: header, footer, logo, and shared UI pieces
+- `src/pages/`: Blog, article, FAQ, service, glossary, free tools, Telugu, legal, and not-found pages
+- `src/components/`: `layout/` (header, footer, page routes, page titles), `brand/` (logo), `contact/` (enquiry form), `ui/` (shared pieces)
 - `src/lib/`: smooth scrolling and reusable scroll animations
-- `src/styles/foundation.css`: colours, fonts, and type sizes
+- `src/styles/`: `foundation.css` (colours, fonts, type sizes) and `index.css` (site-wide basics)
 - `src/test/`: test setup and regression tests
 - `public/`: fonts, icons, link-preview image and robots.txt (the sitemap and 404 page are generated at build)
-- `docs/`: designer image requirements, testimonial drafts, font licence, and project history
+- `docs/`: owner guides, `designer/` (image and video brief) and `history/` (old records); see `docs/README.md`
 
 ## Publishing
 

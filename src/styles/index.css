@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
-@import "./styles/foundation.css";
+@import "./foundation.css";
 
-/* Site-wide basics. Design tokens (colours, fonts, sizes) live in styles/foundation.css. */
+/* Site-wide basics. Design tokens (colours, fonts, sizes) live in foundation.css. */
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
