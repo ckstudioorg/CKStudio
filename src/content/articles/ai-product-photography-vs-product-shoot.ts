@@ -64,7 +64,7 @@ const article: ArticleContent = {
             'Anything the images must never show or suggest',
         ] },
         { type: 'tip', text: 'Keep a “product truth sheet” with the exact colours, label text and dimensions, and check every AI image against it before publishing.' },
-        { type: 'p', text: 'AI photoshoots and product shoots are part of our [ad films and commercials](/services/ad-films-and-commercials/) service. [Tell us what you sell](/#enquiry) and we will suggest the right mix.' },
+        { type: 'p', text: 'AI photoshoots and product shoots are part of our [ad films and commercials](/services/ad-films-and-commercials/) service. [Tell us what you sell](/contact/) and we will suggest the right mix.' },
         { type: 'p', text: 'Related guides: [product videos for Amazon and Flipkart](/blog/ecommerce-product-videos-amazon-flipkart/), [3D product animation](/blog/3d-product-animation-guide/) and [fashion and saree brand videos](/blog/fashion-and-saree-brand-videos/).' },
     ],
     faqs: [

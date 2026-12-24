@@ -47,7 +47,7 @@ const article: ArticleContent = {
             '**Not sure?** Start with the problem you most need video to solve this year.',
         ] },
         { type: 'tip', text: 'Write down who must watch the film and what they should do or feel afterwards. The answer tells you which kind of film you need.' },
-        { type: 'p', text: 'CK Studio makes ad films, brand films and corporate films — often from one planned production — as part of our [ad films and commercials](/services/ad-films-and-commercials/) service. [Tell us what you need](/#enquiry).' },
+        { type: 'p', text: 'CK Studio makes ad films, brand films and corporate films — often from one planned production — as part of our [ad films and commercials](/services/ad-films-and-commercials/) service. [Tell us what you need](/contact/).' },
     ],
     faqs: [
         { q: 'Is a brand film the same as an advertisement?', a: 'Not quite. A brand film is a kind of advertising, but it focuses on story and values rather than a specific product or offer, and usually has a soft call to action.' },

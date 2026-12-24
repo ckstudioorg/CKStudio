@@ -118,13 +118,24 @@ const Services: React.FC = () => {
                                                     Explore {service.title}
                                                 </span>
                                             </Link>
+                                            {service.also && (
+                                                <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2">
+                                                    {service.also.map((page) => (
+                                                        <li key={page.slug}>
+                                                            <Link to={paths.service(page.slug)} tabIndex={isOpen ? undefined : -1} className="inline-block py-1 text-ivory-soft underline decoration-gold/30 underline-offset-[6px] transition-colors duration-500 hover:text-gold-light hover:decoration-gold">{page.name}</Link>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
                             </li>
                         );
                     })}
-                    <li aria-hidden="true" className="h-px bg-gold/20" />
+                    <li className="border-t border-gold/20 pt-9">
+                        <Link to={paths.services} className="lux-btn-ghost px-7 py-4">{services.all}</Link>
+                    </li>
                 </ul>
             </div>
         </section>

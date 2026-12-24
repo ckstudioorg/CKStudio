@@ -31,7 +31,7 @@ export const glossaryPage = {
     alsoCalled: 'Also called',
     readGuide: 'Read the full guide',
     related: 'Related terms',
-    cta: { title: 'Have a project in mind?', text: 'Tell us about it on WhatsApp or by email.', whatsapp: 'WhatsApp Us', email: 'Email Us' },
+    cta: { title: 'Have a project in mind?', text: 'Tell us about it and we will call you back within one working day.', quote: 'Get a quote', whatsapp: 'WhatsApp us' },
 };
 
 export const glossary: GlossaryTerm[] = [

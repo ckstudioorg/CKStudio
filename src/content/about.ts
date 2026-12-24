@@ -38,12 +38,12 @@ export const visionMission = {
     },
     mission: {
         label: 'Mission',
-        /** Each point opens to a short explanation and a link (to a page, a home-page section like '/#portfolio', or an article) */
+        /** Each point opens to a short explanation and a link (to a page or an article) */
         items: [
             {
                 title: 'Pioneer AI-Driven Filmmaking',
                 text: 'AI is part of our films from day one — concept frames, pre-looks and complete AI ad films — so ideas can be seen and tested before money is spent on a shoot.',
-                link: { label: 'AI ad films and commercials', to: '/services/ad-films-and-commercials/' },
+                link: { label: 'AI ad films', to: '/services/ai-ad-films/' },
             },
             {
                 title: 'Visual Excellence at Scale',
@@ -58,7 +58,7 @@ export const visionMission = {
             {
                 title: 'Deliver Beyond Expectations',
                 text: 'Clear plans, honest timelines and the finishing touches you did not have to ask for — on every project, large or small.',
-                link: { label: 'See our work', to: '/#portfolio' },
+                link: { label: 'See our work', to: '/work/' },
             },
             {
                 title: 'Innovate with AI Technology',

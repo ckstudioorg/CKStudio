@@ -25,7 +25,7 @@ export const legalPages: LegalPage[] = [
         title: 'Privacy Policy',
         seoTitle: 'Privacy Policy | CK Studio',
         seoDescription: 'How CK Studio (Chenna Keshav Studio) collects, uses and protects the details you share through our website, enquiry form, phone, email and WhatsApp.',
-        updated: '2026-10-21',
+        updated: '2026-12-23',
         intro: 'This policy explains what personal details CK Studio collects through this website, why, and the choices you have. We keep it short and plain.',
         body: [
             { type: 'h2', text: 'Who we are' },
@@ -34,6 +34,7 @@ export const legalPages: LegalPage[] = [
             { type: 'h2', text: 'What we collect' },
             { type: 'list', items: [
                 'Enquiry form: your name and phone number, and, if you choose to give them, your email address, company or brand, the services you need, budget, timeline and message.',
+                'With each enquiry we also receive the page it was sent from, the first page you opened on this site and, if your browser shares it, the website that sent you here. This shows us which pages and websites are useful. It is remembered only while the site is open and sent only when you press Send; nothing is stored on your device for it.',
                 'When you contact us directly by phone, email or WhatsApp: the details you choose to send us.',
                 'We do not ask for payment details, passwords or government ID numbers on this website.',
             ] },
@@ -51,7 +52,7 @@ export const legalPages: LegalPage[] = [
 
             { type: 'h2', text: 'Cookies, tracking and other websites' },
             { type: 'p', text: 'This website does not use advertising or tracking cookies and does not run visitor analytics. It saves one small technical note in your browser for the current visit only, which helps the page recover if it fails to load after an update; it contains no personal information.' },
-            { type: 'p', text: 'Some parts of the site load from or link to other services: thumbnails of our videos are loaded from YouTube, and buttons can take you to WhatsApp, YouTube, Instagram, Facebook or X. Those services may receive your device’s technical details (such as your IP address) when this happens, and their own privacy policies apply.' },
+            { type: 'p', text: 'Some parts of the site load from or link to other services: thumbnails of our videos are loaded from YouTube, and buttons can take you to WhatsApp, YouTube, Instagram, Facebook or X. When you press play on a video, YouTube’s player opens on the page, in its privacy-enhanced mode; YouTube (Google) may then store information on your device. If you never press play, the player is not loaded. Those services may receive your device’s technical details (such as your IP address) when this happens, and their own privacy policies apply.' },
 
             { type: 'h2', text: 'How long we keep your details' },
             { type: 'p', text: 'We keep enquiry details for as long as we need them to respond and, if we work together, for the length of the project and any period the law requires for our records. You can ask us to delete them sooner at any time.' },

@@ -8,8 +8,8 @@ import { articleText, articles, coverImage, plainText } from '../content/blog';
 import { loadAllArticles, loadArticle } from './loadArticle';
 import { contact } from '../content/contact';
 import { faqs } from '../content/faq';
-import { services } from '../content/services';
-import { areaServed, articleSearchTitles, pageSeo, site } from '../content/seo';
+import { areaServed, articleSearchTitles, businessFacts, pageSeo, site } from '../content/seo';
+import { partners, watchable } from '../content/work';
 import { servicePages } from '../content/servicePages';
 import { legalPages } from '../content/legal';
 import { glossary, glossaryPage, sortedGlossary } from '../content/glossary';
@@ -61,8 +61,9 @@ const business = {
     '@id': businessId,
     name: site.name,
     legalName: site.legalName,
-    alternateName: 'CK Studio Films',
+    alternateName: businessFacts.alsoKnownAs,
     description: pageSeo.home.description,
+    disambiguatingDescription: businessFacts.inOneLine,
     url: `${site.url}/`,
     logo: site.logo,
     image: site.image,
@@ -84,18 +85,24 @@ const business = {
     },
     areaServed: areaServed.map((name) => ({ '@type': 'Place', name })),
     hasMap: contact.mapsUrl,
+    contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        telephone: contact.phone.international.replace(/\s+/g, ''),
+        email: contact.email,
+        url: `${site.url}${paths.contact}`,
+        areaServed: 'IN',
+        availableLanguage: businessFacts.languages,
+    },
+    knowsLanguage: businessFacts.languageCodes,
+    knowsAbout: businessFacts.knowsAbout,
     sameAs: contact.socials.map((s) => s.url),
     hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Services',
-        itemListElement: services.list.map((group) => ({
-            '@type': 'OfferCatalog',
-            name: group.title,
-            description: group.description,
-            itemListElement: group.items.map((item) => ({
-                '@type': 'Offer',
-                itemOffered: { '@type': 'Service', name: item.split(' (')[0].split(' — ')[0] },
-            })),
+        itemListElement: servicePages.map((page) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: page.name, description: page.summary, url: `${site.url}${paths.service(page.slug)}` },
         })),
     },
 };
@@ -118,6 +125,26 @@ const breadcrumbs = (trail: { name: string; path: string }[]) => ({
         item: absolute(crumb.path),
     })),
 });
+
+/** 235 seconds → "PT3M55S", the way search engines write a video's length */
+const isoLength = (seconds: number) => `PT${Math.floor(seconds / 60)}M${seconds % 60}S`;
+
+/** Details of the videos on the Work page, so Google can show them in video results */
+const videoList = watchable.map((w, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+        '@type': 'VideoObject',
+        name: `${w.title} (${w.category})`,
+        description: w.about ?? `${w.title}: ${w.category}`,
+        thumbnailUrl: [`https://i.ytimg.com/vi/${w.youtubeId}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${w.youtubeId}/hqdefault.jpg`],
+        ...(w.uploaded ? { uploadDate: w.uploaded } : {}),
+        ...(w.seconds ? { duration: isoLength(w.seconds) } : {}),
+        embedUrl: `https://www.youtube.com/embed/${w.youtubeId}`,
+        url: w.url,
+        ...(w.channel ? { publisher: { '@type': 'Organization', name: w.channel } } : {}),
+    },
+}));
 
 const graph = (...nodes: object[]) => [{ '@context': 'https://schema.org', '@graph': nodes }];
 
@@ -145,6 +172,71 @@ export async function getPageMeta(pathname: string): Promise<PageMeta> {
 
     if (path === paths.home) {
         return { ...base, ...pageSeo.home, path, alternates: languagePair(paths.home, paths.te), jsonLd: graph(business, website) };
+    }
+
+    if (path === paths.about) {
+        return {
+            ...base, ...pageSeo.about, path,
+            jsonLd: graph(
+                { '@type': 'AboutPage', '@id': `${absolute(path)}#page`, name: pageSeo.about.title, url: absolute(path), inLanguage: 'en-IN', isPartOf: { '@id': websiteId }, mainEntity: { '@id': businessId } },
+                breadcrumbs([{ name: 'About', path }]),
+                business,
+            ),
+        };
+    }
+
+    if (path === paths.services) {
+        return {
+            ...base, ...pageSeo.services, path,
+            jsonLd: graph(
+                {
+                    '@type': 'CollectionPage',
+                    '@id': `${absolute(path)}#page`,
+                    name: pageSeo.services.title,
+                    description: pageSeo.services.description,
+                    url: absolute(path),
+                    inLanguage: 'en-IN',
+                    isPartOf: { '@id': websiteId },
+                    mainEntity: {
+                        '@type': 'ItemList',
+                        itemListElement: servicePages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: absolute(paths.service(p.slug)) })),
+                    },
+                },
+                breadcrumbs([{ name: 'Services', path }]),
+                business,
+            ),
+        };
+    }
+
+    if (path === paths.work) {
+        return {
+            ...base, ...pageSeo.work, path,
+            jsonLd: graph(
+                {
+                    '@type': 'CollectionPage',
+                    '@id': `${absolute(path)}#page`,
+                    name: pageSeo.work.title,
+                    description: pageSeo.work.description,
+                    url: absolute(path),
+                    inLanguage: 'en-IN',
+                    isPartOf: { '@id': websiteId },
+                    mainEntity: { '@type': 'ItemList', itemListElement: videoList },
+                },
+                breadcrumbs([{ name: 'Work', path }]),
+                business,
+            ),
+        };
+    }
+
+    if (path === paths.contact) {
+        return {
+            ...base, ...pageSeo.contact, path,
+            jsonLd: graph(
+                { '@type': 'ContactPage', '@id': `${absolute(path)}#page`, name: pageSeo.contact.title, url: absolute(path), inLanguage: 'en-IN', isPartOf: { '@id': websiteId }, mainEntity: { '@id': businessId } },
+                breadcrumbs([{ name: 'Contact', path }]),
+                business,
+            ),
+        };
     }
 
     if (path === paths.te) {
@@ -374,7 +466,7 @@ export async function getPageMeta(pathname: string): Promise<PageMeta> {
                     '@id': `${absolute(path)}#faq`,
                     mainEntity: service.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
                 },
-                breadcrumbs([{ name: 'Services', path: '/#services' }, { name: service.name, path }]),
+                breadcrumbs([{ name: 'Services', path: paths.services }, { name: service.name, path }]),
                 business,
             ),
         };
@@ -402,7 +494,11 @@ export async function getPageMeta(pathname: string): Promise<PageMeta> {
 export function sitePaths(): string[] {
     return [
         paths.home,
+        paths.about,
+        paths.services,
         ...servicePages.map((p) => paths.service(p.slug)),
+        paths.work,
+        paths.contact,
         paths.blog,
         ...articles.map((a) => paths.post(a.slug)),
         paths.faq,
@@ -455,18 +551,22 @@ export function headTags(meta: PageMeta): string {
     return lines.join('\n    ');
 }
 
-/** sitemap.xml listing every page, so Google finds them all. Built automatically, so it never goes out of date. */
-export function sitemapXml(buildDate: string): string {
-    const latestPost = articles.map((a) => a.date).sort().at(-1) ?? buildDate;
-    const lastmod = (path: string) => {
+/**
+ * sitemap.xml listing every page, so Google finds them all. Built automatically, so it never goes out of date.
+ * Only pages whose date is known get a "last changed" date (articles, the blog, the legal pages). Marking every
+ * page as changed on every update would teach Google to ignore the dates.
+ */
+export function sitemapXml(): string {
+    const changed = (path: string) => {
         const post = articles.find((a) => paths.post(a.slug) === path);
         if (post) return post.updated ?? post.date;
-        if (path === paths.blog) return latestPost;
-        const legal = legalPages.find((p) => paths.legal(p.slug) === path);
-        if (legal) return legal.updated;
-        return buildDate;
+        if (path === paths.blog) return articles.map((a) => a.updated ?? a.date).sort().at(-1);
+        return legalPages.find((p) => paths.legal(p.slug) === path)?.updated;
     };
-    const urls = sitePaths().map((path) => `  <url><loc>${absolute(path)}</loc><lastmod>${lastmod(path)}</lastmod></url>`);
+    const urls = sitePaths().map((path) => {
+        const date = changed(path);
+        return `  <url><loc>${absolute(path)}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+    });
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
@@ -482,11 +582,28 @@ export async function llmsTxt(): Promise<string> {
         '',
         `> ${pageSeo.home.description}`,
         '',
-        `Location: ${contact.address.street}, ${contact.address.city}, ${contact.address.region} ${contact.address.postalCode}, India. Phone: ${contact.phone.international}. Email: ${contact.email}. Website: ${site.url}/`,
-        `Languages: Telugu, Hindi and English. Serves clients in ${areaServed.join(', ')}.`,
+        businessFacts.inOneLine,
+        '',
+        '## Contact',
+        `- Phone and WhatsApp: ${contact.phone.international}`,
+        `- Email: ${contact.email}`,
+        `- Address: ${contact.address.street}, ${contact.address.city}, ${contact.address.region} ${contact.address.postalCode}, India`,
+        `- Open: ${contact.hoursText}`,
+        `- [Get a quote](${absolute(paths.contact)})`,
+        '',
+        '## About',
+        '- 10+ years of experience, 150+ projects delivered, 50+ brands served',
+        `- Languages: ${businessFacts.languages.join(', ')}`,
+        `- Serves clients in ${areaServed.join(', ')} and abroad`,
+        `- Has worked with: ${partners.names.join(', ')}`,
+        `- [About the studio](${absolute(paths.about)})`,
         '',
         '## Services',
         ...servicePages.map((p) => `- [${p.name}](${absolute(paths.service(p.slug))}): ${p.seoDescription}`),
+        '',
+        '## Work',
+        `- [All videos](${absolute(paths.work)})`,
+        ...watchable.map((w) => `- [${w.title}](${w.url}) (${w.category}): ${w.about}`),
         '',
         '## Guides',
         ...guides.map((a) => `- [${a.title}](${absolute(paths.post(a.slug))}): ${plainText(a.answer ?? a.excerpt)}`),
@@ -497,7 +614,6 @@ export async function llmsTxt(): Promise<string> {
         ...toolList.map((t) => `- [${t.name} (free tool)](${absolute(paths.tool(t.slug))}): ${t.summary}`),
         `- [CK Studio in Telugu (తెలుగు)](${absolute(paths.te)})`,
         `- [Blog](${absolute(paths.blog)})`,
-        `- [Project enquiry form](${site.url}/#enquiry)`,
         `- [Blog feed (RSS)](${site.url}/feed.xml)`,
         ...legalPages.map((p) => `- [${p.title}](${absolute(paths.legal(p.slug))})`),
         '',

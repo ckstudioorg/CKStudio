@@ -82,7 +82,7 @@ const article: ArticleContent = {
             'Any legal or compliance lines that must appear on screen',
         ] },
         { type: 'tip', text: 'Write the one message as a sentence a customer would say. “This fertiliser gave me a better yield this season” is far clearer than “superior crop-nutrition solutions”.' },
-        { type: 'p', text: 'Ready to brief a studio? Paste your answers into our [project enquiry form](/#enquiry) and we will reply with ideas and options for your budget. You can also read [how an ad film is made](/blog/ad-film-production-process-step-by-step/) to see what happens next.' },
+        { type: 'p', text: 'Ready to brief a studio? Paste your answers into our [project enquiry form](/contact/) and we will reply with ideas and options for your budget. You can also read [how an ad film is made](/blog/ad-film-production-process-step-by-step/) to see what happens next.' },
     ],
     faqs: [
         { q: 'How long should an ad film brief be?', a: 'One to two pages. A longer brief often hides the one message — if it does not fit on two pages, it is probably more than one ad.' },

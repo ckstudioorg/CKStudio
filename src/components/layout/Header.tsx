@@ -1,33 +1,34 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Logo from '../brand/Logo';
+import { PhoneIcon } from '../ui/SocialIcons';
 import { contact } from '../../content/contact';
+import { isPlainClick } from '../../lib/enquirySource';
+import { normalizePath, paths } from '../../lib/paths';
 import { ScrollTrigger, scrollToSection, setScrollLocked } from '../../lib/smoothScroll';
 
 interface HeaderProps {
     activeSection: string;
 }
 
+/** Every menu item is a page of its own */
 const navLinks = [
-    { id: 'home', name: 'Home' },
-    { id: 'about', name: 'About' },
-    { id: 'services', name: 'Services' },
-    { id: 'portfolio', name: 'Portfolio' },
-    { id: 'blog', name: 'Blog' },
-    { id: 'faq', name: 'FAQ' },
-    { id: 'contact', name: 'Contact' },
+    { id: 'home', name: 'Home', to: paths.home },
+    { id: 'about', name: 'About', to: paths.about },
+    { id: 'services', name: 'Services', to: paths.services },
+    { id: 'work', name: 'Work', to: paths.work },
+    { id: 'blog', name: 'Blog', to: paths.blog },
+    { id: 'faq', name: 'FAQ', to: paths.faq },
+    { id: 'contact', name: 'Contact', to: paths.contact },
 ];
 
-const pageRoutes = new Set(['blog', 'faq']);
-const trackedSections = ['home', 'about', 'services', 'portfolio', 'contact'];
+/** Home page section on screen → menu item to light up */
+const trackedSections: Record<string, string> = { home: 'home', about: 'about', services: 'services', portfolio: 'work', contact: 'contact' };
+const quote = 'Get a quote';
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Real link addresses (so search engines can follow the menu): pages get their own address, sections a #jump. */
-const hrefFor = (id: string) => (pageRoutes.has(id) ? `/${id}/` : id === 'home' ? '/' : `/#${id}`);
-
-/** Ctrl/Cmd/Shift-click or middle-click: let the browser open the link normally (e.g. in a new tab). */
-const isPlainClick = (e: React.MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+const MotionLink = motion.create(Link);
 
 /** Text that rolls up to a copy of itself on hover. */
 const RollText: React.FC<{ children: string }> = ({ children }) => (
@@ -51,7 +52,6 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const progressRef = useRef<HTMLDivElement>(null);
     const location = useLocation();
-    const navigate = useNavigate();
     const isHomePage = location.pathname === '/';
     const [tracked, setTracked] = useState(activeSection);
 
@@ -59,8 +59,8 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
     useEffect(() => {
         setTracked(activeSection);
         if (!isHomePage) return;
-        const triggers = trackedSections.flatMap((id) => {
-            const el = document.getElementById(id);
+        const triggers = Object.entries(trackedSections).flatMap(([section, id]) => {
+            const el = document.getElementById(section);
             if (!el) return [];
             return [ScrollTrigger.create({
                 trigger: el,
@@ -105,24 +105,14 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
         return () => setScrollLocked(false);
     }, [isMenuOpen]);
 
-    const handleNavClick = (id: string, e?: React.MouseEvent) => {
-        if (e) {
-            if (!isPlainClick(e)) return;
-            e.preventDefault();
-        }
+    /** Following a menu link closes the menu. A link to the page already open goes back to its top. */
+    const follow = (to: string, e: React.MouseEvent) => {
+        if (!isPlainClick(e)) return;
         setIsMenuOpen(false);
-        if (pageRoutes.has(id)) {
-            if (location.pathname.replace(/\/$/, '') !== `/${id}`) navigate(hrefFor(id));
-            return;
-        }
-        if (isHomePage) {
-            if (!document.getElementById(id)) return;
-            // If the menu is closing, wait a frame so scrolling is unlocked first
-            if (isMenuOpen) requestAnimationFrame(() => scrollToSection(id));
-            else scrollToSection(id);
-        } else {
-            navigate(`/#${id}`);
-        }
+        if (normalizePath(location.pathname) !== to) return;
+        e.preventDefault();
+        // If the menu is closing, wait a frame so scrolling is unlocked first
+        requestAnimationFrame(() => scrollToSection('main'));
     };
 
     const solid = scrolled || isMenuOpen || !isHomePage;
@@ -167,11 +157,11 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
                             {navLinks.map((link) => {
                                 const active = tracked === link.id;
                                 return (
-                                    <a
+                                    <Link
                                         key={link.id}
-                                        href={hrefFor(link.id)}
-                                        onClick={(e) => handleNavClick(link.id, e)}
-                                        aria-current={active ? 'true' : undefined}
+                                        to={link.to}
+                                        onClick={(e) => follow(link.to, e)}
+                                        aria-current={active ? (isHomePage ? 'true' : 'page') : undefined}
                                         className={`group relative px-3.5 py-2 text-[0.68rem] font-medium uppercase tracking-[0.3em] transition-colors duration-300 ${
                                             active ? 'text-gold-light' : 'text-ivory/75 hover:text-gold-light'
                                         }`}
@@ -184,20 +174,25 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
                                                 transition={{ duration: 0.6, ease }}
                                             />
                                         )}
-                                    </a>
+                                    </Link>
                                 );
                             })}
                         </nav>
 
                         <div className="flex items-center gap-2">
-                            <a
-                                href={hrefFor('contact')}
-                                onClick={(e) => handleNavClick('contact', e)}
+                            {/* Wide screens have room for the phone number; phones have it in the contact bar */}
+                            <a href={`tel:${contact.phone.tel}`} className="mr-4 hidden items-center gap-2.5 whitespace-nowrap text-sm text-ivory/90 transition-colors duration-300 hover:text-gold-light xl:inline-flex">
+                                <PhoneIcon aria-hidden="true" className="h-4 w-4 text-gold-light" />
+                                {contact.phone.display}
+                            </a>
+                            <Link
+                                to={paths.contact}
+                                onClick={(e) => follow(paths.contact, e)}
                                 className="group relative hidden md:inline-flex items-center gap-2.5 border border-gold/60 bg-noir/30 px-5 py-2.5 text-[0.66rem] font-medium uppercase tracking-[0.28em] text-gold-light transition-colors duration-500 ease-cinema hover:border-gold hover:bg-gold hover:text-noir"
                             >
-                                <span className="relative"><RollText>Get Started</RollText></span>
+                                <span className="relative"><RollText>{quote}</RollText></span>
                                 <Arrow className="relative transition-transform duration-500 ease-cinema group-hover:rotate-45" />
-                            </a>
+                            </Link>
 
                             {/* Mobile / tablet menu toggle */}
                             <button
@@ -236,9 +231,9 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
                         <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center">
                             {navLinks.map((link, index) => (
                                 <div key={link.id} className="relative overflow-hidden border-b border-gold/15">
-                                    <motion.a
-                                        href={hrefFor(link.id)}
-                                        onClick={(e) => handleNavClick(link.id, e)}
+                                    <MotionLink
+                                        to={link.to}
+                                        onClick={(e: React.MouseEvent) => follow(link.to, e)}
                                         initial={{ y: '110%' }}
                                         animate={{ y: 0 }}
                                         exit={{ y: '110%' }}
@@ -249,7 +244,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
                                     >
                                         <span className="font-body text-[0.66rem] font-medium not-italic tracking-[0.3em] text-gold/80">0{index + 1}</span>
                                         {link.name}
-                                    </motion.a>
+                                    </MotionLink>
                                 </div>
                             ))}
                         </nav>
@@ -261,13 +256,9 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
                             className="relative flex flex-wrap items-center justify-between gap-4 pt-6"
                         >
                             <a href={`tel:${contact.phone.tel}`} className="text-sm tracking-[0.08em] text-ivory-soft">{contact.phone.international}</a>
-                            <a
-                                href={hrefFor('contact')}
-                                onClick={(e) => handleNavClick('contact', e)}
-                                className="lux-btn px-6 py-3.5"
-                            >
-                                Start Your Project <Arrow />
-                            </a>
+                            <Link to={paths.contact} onClick={(e) => follow(paths.contact, e)} className="lux-btn px-6 py-3.5">
+                                {quote} <Arrow />
+                            </Link>
                         </motion.div>
                     </motion.div>
                 )}

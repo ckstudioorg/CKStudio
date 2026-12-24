@@ -1,7 +1,7 @@
 # Getting CK Studio found on Google, Bing and AI search
 
 A step-by-step guide for the owner. Do the steps in order; each one takes 10–30 minutes.
-Last updated: 8 November 2026.
+Last updated: 23 December 2026. For what to do first to get more enquiries, see `GET_MORE_ENQUIRIES.md`.
 
 **Be realistic:** nobody can promise the #1 spot for every search. Google ranks pages using hundreds of
 signals: how useful the page is, how fast and safe the site is, how many trusted websites link to it,
@@ -15,7 +15,7 @@ like "ad film makers in Hyderabad" depend most on your **Google Business Profile
 - Every page is ready-made for Google: full text, title, description, link previews.
 - Google's "structured data" on every page: your business details (name, address, phone, hours, map link,
   social profiles), each article, each FAQ, each service and the page path (breadcrumbs).
-- A sitemap listing all 231 pages: https://ckstudio.org/sitemap.xml
+- A sitemap listing all 241 pages: https://ckstudio.org/sitemap.xml
 - A summary written for AI assistants: https://ckstudio.org/llms.txt
 - AI search tools (ChatGPT, Perplexity, Claude, Google's Gemini, Copilot) are allowed to read the site.
 - Secure (https), works on phones, quick to load, and 127 articles written to answer real questions.
@@ -52,19 +52,21 @@ This tells Google your site exists, shows which searches bring visitors, and war
 3. **Submit the sitemap:** left menu → **Sitemaps** → type the full address `https://ckstudio.org/sitemap.xml`
    → **Submit**. (A Domain property shows no web address in front of the box, so just `sitemap.xml`
    gives "Invalid sitemap address".)
-   After a day or two it should say **Success** with about 231 pages.
+   After a day or two it should say **Success** with about 241 pages.
    Optional: also submit `https://ckstudio.org/feed.xml` the same way. Google reads it often, so new
    articles get found sooner.
 4. **Ask Google to read your key pages now:** paste each address into the search bar at the top
    (**URL inspection**) → **Request indexing**. Google allows about 10 a day, so do these first:
    - https://ckstudio.org/
    - https://ckstudio.org/services/ad-films-and-commercials/
+   - https://ckstudio.org/services/ai-ad-films/
+   - https://ckstudio.org/services/corporate-and-industrial-films/
    - https://ckstudio.org/services/movie-post-production/
-   - https://ckstudio.org/services/design-and-branding/
-   - https://ckstudio.org/services/vfx-and-cg/
-   - https://ckstudio.org/services/social-media-and-web-design/
-   - https://ckstudio.org/blog/ and https://ckstudio.org/faq/
-   - Next day: your most important articles (for example the ad film cost guide and the "choosing an ad
+   - https://ckstudio.org/services/lyrical-videos/
+   - https://ckstudio.org/services/, https://ckstudio.org/work/, https://ckstudio.org/about/ and
+     https://ckstudio.org/contact/
+   - Next day: https://ckstudio.org/services/vfx-and-cg/, https://ckstudio.org/services/design-and-branding/,
+     https://ckstudio.org/services/social-media-and-web-design/, and then your most important articles (for example the ad film cost guide and the "choosing an ad
      film production company in Hyderabad" guide).
 5. **Check once a week for the first month** (left menu):
    - **Pages:** how many pages are indexed. "Discovered – not indexed" is normal for new pages; it shrinks.
@@ -100,20 +102,21 @@ This is the biggest single factor for local searches such as "ad film production
    Put the map pin exactly on the studio (then please send Claude the pin's location so the website's map
    link matches). If you also work at clients' locations, add **service areas** (Hyderabad, Telangana,
    Andhra Pradesh).
-5. **Phone:** `+91 9700 970 762`. **Website:** `https://ckstudio.org`.
+5. **Phone:** `+91 9700 970 762`. **Website:** `https://ckstudio.org/?from=google-profile` (the end part shows
+   in your enquiry emails, so you know who came from the profile).
 6. **Verify:** Google offers a video call, a short video of the studio (signboard, entrance and
    equipment), a phone call or a postcard. Follow its instructions; it can take a few days.
 7. **Complete everything** once verified:
    - Hours: Monday–Saturday, 9 am – 6 pm (same as the website).
-   - Description (up to 750 characters): use the one in Step 6.
-   - Services: list each service from the website (Ad films, TVCs, AI ad films, movie post-production,
-     DI/colour grading, DCP, teasers and trailers, VFX, logo animation, design, social media…).
+   - Description (up to 750 characters, no web addresses) and services: copy both from
+     `GET_MORE_ENQUIRIES.md`, step 1.
    - Photos: logo, a cover photo, the studio, the team at work, editing suites, behind the scenes on
      shoots. Add new photos every month.
    - Posts: share a new project or offer every week or two (they show on Google).
 8. **Reviews (very important):** in the profile click **Ask for reviews**, copy the link and send it to
-   happy clients by WhatsApp. Reply politely to every review. Never buy reviews or post fake ones;
-   Google removes them and can suspend the profile.
+   every client by WhatsApp. Reply politely to every review. Google's rules: don't ask only the happy
+   clients, don't offer anything in return, and never buy or write reviews. Google removes them and can
+   suspend the profile.
 
 ---
 
@@ -121,7 +124,7 @@ This is the biggest single factor for local searches such as "ad film production
 
 Use exactly the same **name, address, phone and website** on every listing:
 
-- **Bing Places** (https://www.bingplaces.com): import from your Google Business Profile.
+- **Bing Places** (https://www.bing.com/forbusiness): import from your Google Business Profile.
 - **Apple Business Connect** (https://businessconnect.apple.com): for Apple Maps and Siri.
 - **JustDial**, **Sulekha** and other local directories you already use.
 - **LinkedIn company page**, plus the Instagram, Facebook, YouTube and X bios: add `https://ckstudio.org`.
@@ -135,7 +138,13 @@ Use exactly the same **name, address, phone and website** on every listing:
 - They also learn from mentions on other websites: directory listings, partner websites, articles and
   YouTube. The more places describe CK Studio the same way (Hyderabad ad film and post-production
   studio, AI ad films, movie post-production), the more likely AI tools are to recommend you.
-- The website already lets AI tools read it and gives them a summary at https://ckstudio.org/llms.txt.
+- In Search Console open **Settings → Search generative AI** and check that it says **Include** (the normal
+  setting). It decides whether Google's AI answers may mention and link to the site. The **Generative AI**
+  report next to Performance shows how often they did, once there is enough to show.
+- Google says "AEO" and "GEO" are ordinary SEO: useful pages from your own experience, real photos and videos,
+  correct facts and a complete Business Profile. Be careful with anyone selling a special AI ranking trick.
+- The website already lets AI tools read it and gives them a summary at https://ckstudio.org/llms.txt
+  (Google ignores that file; some other AI tools may read it).
 - Once a month, ask ChatGPT, Perplexity and Google: "best ad film production companies in Hyderabad",
   "movie post-production studio Hyderabad", "AI ad film makers India". Note whether CK Studio appears.
 
@@ -158,8 +167,8 @@ free on all of these; they may offer paid upgrades, which you don't need.
 | Behance | Your design work (posters, logos, branding) | https://www.behance.net |
 | Vimeo | Your showreel and ad films in full quality | https://vimeo.com |
 
-Clutch and GoodFirms rank studios higher once they have verified client reviews, so line up 2–3 happy
-clients who are willing to leave one.
+Clutch and GoodFirms rank studios higher once they have verified client reviews, so line up 2–3 clients
+who are willing to leave one.
 
 **Use exactly these details everywhere:**
 
@@ -168,14 +177,16 @@ clients who are willing to leave one.
 - **Phone:** +91 9700 970 762 · **Email:** ckstudio.org@gmail.com · **Website:** https://ckstudio.org
 - **Categories:** Video production, Film production / post-production, Advertising, Branding / Graphic design
 
-**Description to paste** (about 600 characters, also fits the Google Business Profile description):
+**Description to paste** (about 600 characters; on Google leave out the last sentence, because Google does not
+allow web addresses there):
 
 > CK Studio (Chenna Keshav Studio) is a pre- and post-production studio in IDA Jeedimetla, Hyderabad. We
-> make ad films, TV commercials and AI-powered ad films, and handle movie post-production: DI and colour
-> grading, DCP delivery, teasers, trailers and lyrical videos. We also create VFX and CG, logo animations,
-> design and branding, and social media and website design. AI is built into every stage of our work, from
-> pre-production to final delivery. We work in Telugu, Hindi and English with brands and filmmakers across
-> Hyderabad, Telangana, Andhra Pradesh and the rest of India. Website: https://ckstudio.org
+> make ad films, TV commercials, AI ad films, corporate and industrial films, and handle movie post-
+> production: DI and colour grading, DCP delivery, teasers, trailers and lyrical videos. We also create VFX
+> and CG, logo animations, design and branding, and social media and website design. AI is built into every
+> stage of our work, from pre-production to final delivery. We work in Telugu, Hindi and English with brands
+> and filmmakers across Hyderabad, Telangana, Andhra Pradesh and the rest of India. Website:
+> https://ckstudio.org
 
 **Short version** (for bios with little space):
 
@@ -197,8 +208,8 @@ clients who are willing to leave one.
 ## Every month (what moves rankings over time)
 
 1. **Get 2–4 new Google reviews** and reply to all of them.
-2. **Add real work:** send Claude thumbnails and YouTube links for portfolio items marked
-   "Visuals coming soon", a real studio photo for the About section, and client-approved testimonials.
+2. **Add real work:** send Claude YouTube links or pictures for the projects that are listed only by name on
+   the Work page, a real studio photo for the About section, and client-approved testimonials.
 3. **Links from other websites:** ask clients and partners to link to https://ckstudio.org from their
    websites (for example "Ad film by CK Studio"). Local news, film festival listings and industry
    associations count a lot.

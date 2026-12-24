@@ -1,4 +1,5 @@
-/** FAQ page content. Edit questions and answers here. */
+/** FAQ page content. Edit questions and answers here. The Contact page repeats a few of them (`contactPage.faqs`). */
+import { contact } from './contact';
 
 export const faqPage = {
     label: 'Help Center',
@@ -12,6 +13,21 @@ export const faqs = [
     {
         question: 'What services does CK Studio offer?',
         answer: 'We offer commercials, designing, movie works, social media management, and visual effects & CG works. This includes AI ad films, TVCs, creative designing, corporate films, industrial films, brand films, pitch decks, publicity designs, lyrical videos, DI/color correction, DCP outputs, AI compositing, CGI enhancements, product videos, AI-integrated web designing, and Meta ad campaigns.',
+        category: 'General',
+    },
+    {
+        question: 'How do I start a project with CK Studio?',
+        answer: `Call or WhatsApp ${contact.phone.display}, or send the short form on our Contact page with your name, phone number and a line about what you need. We call you back within one working day to talk through the idea, the deadline and the budget, then send you the scope, price and timeline in writing. The first consultation is free.`,
+        category: 'General',
+    },
+    {
+        question: 'How much does an ad film cost?',
+        answer: 'It depends on the idea: whether it needs a shoot or can be made with AI, how many shoot days, the cast and locations, the visual effects, and how many lengths and languages you need. Every project is quoted separately and in writing, with no hidden charges. Our guide “How Much Does an Ad Film Cost in India?” explains what moves the price up and down.',
+        category: 'Pricing',
+    },
+    {
+        question: 'Which languages do you work in?',
+        answer: 'Telugu, Hindi and English. Scripts, voice-overs and on-screen text can be prepared in any of the three, and one film can have more than one language version.',
         category: 'General',
     },
     {

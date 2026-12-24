@@ -102,6 +102,26 @@ export const pageSeo = {
         description:
             'CK Studio is a pre- and post-production studio in Hyderabad for AI ad films, commercials, movie works, DI and DCP, VFX, design and social media.',
     },
+    about: {
+        title: 'About CK Studio | Film and Ad Studio in Hyderabad',
+        description:
+            'CK Studio (Chenna Keshav Studio) is a film, ad and post-production studio in IDA Jeedimetla, Hyderabad, with 10+ years of experience and 150+ projects.',
+    },
+    services: {
+        title: 'Ad Film, Post-Production and Design Services | CK Studio',
+        description:
+            'What CK Studio does in Hyderabad: ad films, AI ad films, corporate films, movie post-production, lyrical videos, VFX, design and social media.',
+    },
+    work: {
+        title: 'Our Work: Ad Films, Lyrical Videos, Teasers | CK Studio',
+        description:
+            'Watch films and songs CK Studio has worked on: the Gangothri Boom Auxin ad, lyrical videos for Odela 2 and Seetimaarr, and the Baali movie teaser.',
+    },
+    contact: {
+        title: 'Contact CK Studio, Hyderabad | Get a Quote',
+        description:
+            'Get a quote for an ad film, movie post-production, VFX or design. Call or WhatsApp 9700 970 762, or send your idea. Studio in IDA Jeedimetla, Hyderabad.',
+    },
     blog: {
         title: 'Blog: Film, Ad and Post-Production Insights | CK Studio',
         description:
@@ -129,3 +149,15 @@ export const pageSeo = {
 
 /** Places CK Studio serves, used in Google's business details. */
 export const areaServed = ['Hyderabad', 'Telangana', 'Andhra Pradesh', 'India'];
+
+/**
+ * Facts about the studio for search engines and AI assistants (not shown on a page). Other businesses use the name
+ * "CK Studio" too, so these help them tell us apart. Only write what is true.
+ */
+export const businessFacts = {
+    alsoKnownAs: ['Chenna Keshav Studio', 'CK Studio Films'],
+    inOneLine: 'Film, advertising and post-production studio in IDA Jeedimetla, Hyderabad, India, also known as Chenna Keshav Studio.',
+    languages: ['Telugu', 'Hindi', 'English'],
+    languageCodes: ['te', 'hi', 'en'],
+    knowsAbout: ['Ad film production', 'AI ad films', 'TV commercials', 'Corporate films', 'Industrial films', 'Movie post-production', 'Digital intermediate and colour grading', 'Digital Cinema Package (DCP)', 'Lyrical videos', 'Visual effects and CGI', 'Movie poster and publicity design', 'Branding', 'Social media marketing', 'Web design'],
+};

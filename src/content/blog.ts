@@ -103,7 +103,9 @@ export const blogPage = {
     contents: 'In this guide',
     share: 'Share this guide',
     notFound: { title: 'Post Not Found', text: 'This article may have moved or been renamed.' },
-    articleCta: { title: 'Planning a project like this?', text: 'Tell us about it on WhatsApp or by email.', whatsapp: 'WhatsApp Us', email: 'Email Us' },
+    articleCta: { title: 'Planning a project like this?', text: 'Tell us about it and we will call you back within one working day.', quote: 'Get a quote', whatsapp: 'WhatsApp us' },
+    /** One line after the quick answer, for readers who are ready to start: "Need this done? Get a quote or see …" */
+    readyNow: { lead: 'Need this done?', quote: 'Get a quote', or: 'or see' },
 };
 
 /** Every article's card, newest first: the 2026 guides, then the original seven articles. */
@@ -183,7 +185,7 @@ export const articles: ArticleMeta[] = [
         tags: ['ChatGPT ad script', 'AI script writing', 'AI copywriting for ads', 'ad script prompts', 'AI Telugu ad script'],
         date: '2026-11-13',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'ai-ad-films',
         minutes: 4,
     },
     {
@@ -194,7 +196,7 @@ export const articles: ArticleMeta[] = [
         tags: ['ad creative testing', 'AI ad variations', 'A/B testing video ads', 'ad hook testing', 'Meta ads creative testing'],
         date: '2026-11-13',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'ai-ad-films',
         minutes: 4,
     },
     {
@@ -582,7 +584,7 @@ export const articles: ArticleMeta[] = [
         tags: ['CSR film', 'NGO video', 'impact film', 'CSR documentary India', 'social impact video Hyderabad'],
         date: '2026-11-08',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'corporate-and-industrial-films',
         minutes: 3,
     },
     {
@@ -593,7 +595,7 @@ export const articles: ArticleMeta[] = [
         tags: ['training video production', 'safety training video', 'SOP video', 'onboarding video', 'corporate training video Hyderabad'],
         date: '2026-11-08',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'corporate-and-industrial-films',
         minutes: 3,
     },
 
@@ -661,7 +663,7 @@ export const articles: ArticleMeta[] = [
         tags: ['AI avatar video', 'digital presenter', 'AI spokesperson', 'AI avatar Telugu', 'AI training videos'],
         date: '2026-11-08',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'ai-ad-films',
         minutes: 3,
     },
 
@@ -696,7 +698,7 @@ export const articles: ArticleMeta[] = [
         tags: ['music video production', 'Telugu independent music', 'indie music video', 'music video shoot Hyderabad', 'lyric video vs music video'],
         date: '2026-11-08',
         author: 'CK Studio Team',
-        service: 'movie-post-production',
+        service: 'lyrical-videos',
         minutes: 3,
     },
     {
@@ -1069,7 +1071,7 @@ export const articles: ArticleMeta[] = [
         tags: ['AI video generation', 'AI ads', 'text to video', 'AI ad film', 'generative AI marketing'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'ai-ad-films',
         minutes: 4,
     },
     {
@@ -1080,7 +1082,7 @@ export const articles: ArticleMeta[] = [
         tags: ['AI product photography', 'product shoot', 'ecommerce product photos', 'AI photoshoot', 'product images'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'ai-ad-films',
         minutes: 3,
     },
     {
@@ -1091,7 +1093,7 @@ export const articles: ArticleMeta[] = [
         tags: ['AI dubbing', 'Telugu ad', 'multilingual ads India', 'video localisation', 'AI voice-over'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'ai-ad-films',
         minutes: 3,
     },
     {
@@ -1102,7 +1104,7 @@ export const articles: ArticleMeta[] = [
         tags: ['AI ads rules India', 'AI content labelling India', 'synthetic media rules 2026', 'deepfake rules India', 'ASCI'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'ai-ad-films',
         minutes: 4,
     },
     {
@@ -1148,7 +1150,7 @@ export const articles: ArticleMeta[] = [
         tags: ['corporate film', 'corporate video production', 'company profile video', 'brand film', 'corporate film Hyderabad'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'corporate-and-industrial-films',
         minutes: 4,
     },
     {
@@ -1159,7 +1161,7 @@ export const articles: ArticleMeta[] = [
         tags: ['industrial film', 'factory video', 'manufacturing video', 'industrial film Hyderabad', 'plant video'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'corporate-and-industrial-films',
         minutes: 3,
     },
     {
@@ -1240,7 +1242,7 @@ export const articles: ArticleMeta[] = [
         tags: ['brand film', 'ad film', 'corporate film', 'brand film vs ad film', 'video types for business'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'corporate-and-industrial-films',
         minutes: 3,
     },
     {
@@ -1251,7 +1253,7 @@ export const articles: ArticleMeta[] = [
         tags: ['testimonial video', 'customer story video', 'video testimonials', 'case study video', 'review video'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'corporate-and-industrial-films',
         minutes: 3,
     },
     {
@@ -1262,7 +1264,7 @@ export const articles: ArticleMeta[] = [
         tags: ['explainer video', 'animated explainer', 'motion graphics video', '2D animation', 'explainer video production'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'corporate-and-industrial-films',
         minutes: 3,
     },
     {
@@ -1273,7 +1275,7 @@ export const articles: ArticleMeta[] = [
         tags: ['investor pitch video', 'startup pitch video', 'fundraising video', 'founder video', 'pitch video India'],
         date: '2026-10-21',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'corporate-and-industrial-films',
         minutes: 3,
     },
     {
@@ -1517,7 +1519,7 @@ export const articles: ArticleMeta[] = [
         date: '2026-10-21',
         updated: '2026-11-13',
         author: 'CK Studio Team',
-        service: 'ad-films-and-commercials',
+        service: 'ai-ad-films',
         minutes: 4,
     },
     {
@@ -1529,7 +1531,7 @@ export const articles: ArticleMeta[] = [
         date: '2026-10-21',
         updated: '2026-11-13',
         author: 'CK Studio Team',
-        service: 'movie-post-production',
+        service: 'lyrical-videos',
         minutes: 4,
     },
     {

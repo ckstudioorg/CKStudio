@@ -3,7 +3,7 @@ import { BrowserRouter, StaticRouter, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import CustomCursor from './components/ui/CustomCursor';
 import AnimatedRoutes from './components/layout/AnimatedRoutes';
-import WhatsAppWidget from './components/ui/WhatsAppWidget';
+import ContactBar from './components/ui/ContactBar';
 import SEO from './components/layout/SEO';
 import { startSmoothScroll, resetScroll, scrollToSection } from './lib/smoothScroll';
 
@@ -41,23 +41,19 @@ const App: React.FC<{ location?: string }> = ({ location }) => {
     // Smooth, inertia-style scrolling (skipped for visitors who prefer reduced motion)
     useEffect(() => startSmoothScroll(), []);
 
+    const site = (
+        <>
+            <ScrollToTop />
+            <SEO />
+            <AnimatedRoutes />
+            <ContactBar />
+        </>
+    );
+
     return (
         <MotionConfig reducedMotion="user">
             <CustomCursor />
-            <WhatsAppWidget />
-            {location ? (
-                <StaticRouter location={location}>
-                    <ScrollToTop />
-                    <SEO />
-                    <AnimatedRoutes />
-                </StaticRouter>
-            ) : (
-                <BrowserRouter>
-                    <ScrollToTop />
-                    <SEO />
-                    <AnimatedRoutes />
-                </BrowserRouter>
-            )}
+            {location ? <StaticRouter location={location}>{site}</StaticRouter> : <BrowserRouter>{site}</BrowserRouter>}
         </MotionConfig>
     );
 };

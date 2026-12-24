@@ -1,9 +1,10 @@
 import React, { useRef } from 'react';
 import { SplitText } from 'gsap/SplitText';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { gsap, scrollToSection } from '../../lib/smoothScroll';
+import { Link } from 'react-router-dom';
+import { gsap } from '../../lib/smoothScroll';
 import { useGsap } from '../../lib/motion';
 import { contact, footer, whatsappUrl } from '../../content/contact';
+import { paths } from '../../lib/paths';
 import { FacebookIcon, InstagramIcon, TwitterIcon, YoutubeIcon } from '../ui/SocialIcons';
 
 const socialIcons: Record<string, React.FC<React.SVGProps<SVGSVGElement>>> = {
@@ -18,16 +19,6 @@ const headingClass = 'lux-label';
 
 const Footer: React.FC = () => {
     const root = useRef<HTMLElement>(null);
-    const location = useLocation();
-    const navigate = useNavigate();
-
-    // Real links (so search engines can follow them); a plain click scrolls smoothly instead of jumping
-    const goToSection = (id: string, e: React.MouseEvent) => {
-        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        if (location.pathname === '/') scrollToSection(id);
-        else navigate(`/#${id}`);
-    };
 
     useGsap(() => {
         const q = gsap.utils.selector(root);
@@ -60,9 +51,9 @@ const Footer: React.FC = () => {
             <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 45% at 50% 100%, rgba(139,0,0,0.22), rgba(10,8,7,0) 70%)' }} />
 
             <div className="relative mx-auto max-w-[1600px] px-5 md:px-10 pt-20 md:pt-28">
-                <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-12 lg:gap-x-10">
                     {/* Brand */}
-                    <div data-col className="col-span-2 md:col-span-4">
+                    <div data-col className="col-span-2 md:col-span-3 lg:col-span-4">
                         <p className="max-w-xs text-base leading-[1.8] text-ivory-soft">{footer.blurb}</p>
                         <p className="lux-label mt-6 inline-flex items-center gap-2 border border-gold/30 px-3.5 py-1.5">
                             <span aria-hidden="true" className="text-gold-light">✦</span> {footer.badge}
@@ -70,32 +61,34 @@ const Footer: React.FC = () => {
                     </div>
 
                     {footer.columns.map((col) => (
-                        <nav key={col.title} data-col aria-label={col.title} className="md:col-span-2">
+                        <nav key={col.title} data-col aria-label={col.title} className="lg:col-span-2 lg:[&:nth-of-type(2)]:col-span-3">
                             <h2 className={headingClass}>{col.title}</h2>
                             <ul className="mt-5 space-y-3 text-[0.95rem]">
                                 {col.links.map((link) => (
                                     <li key={link.name}>
-                                        {link.section ? (
-                                            <a href={`/#${link.section}`} onClick={(e) => goToSection(link.section!, e)} className={linkClass}>{link.name}</a>
-                                        ) : link.page ? (
-                                            <Link to={link.page} className={linkClass}>{link.name}</Link>
-                                        ) : (
-                                            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={linkClass}>{link.name}</a>
-                                        )}
+                                        <Link to={link.page} className={linkClass}>{link.name}</Link>
                                     </li>
                                 ))}
                             </ul>
                         </nav>
                     ))}
 
-                    {/* Contact + socials */}
-                    <div data-col className="col-span-2 md:col-span-2">
-                        <h2 className={headingClass}>Reach us</h2>
+                    {/* The studio's name, address and phone on every page, the same everywhere (Google compares them) */}
+                    <div data-col className="col-span-2 md:col-span-1 lg:col-span-3">
+                        <h2 className={headingClass}>{footer.contact.title}</h2>
                         <ul className="mt-5 space-y-3 text-[0.95rem]">
+                            <li><Link to={paths.contact} className={linkClass}>{footer.contact.quote}</Link></li>
                             <li><a href={`tel:${contact.phone.tel}`} className={linkClass}>{contact.phone.international}</a></li>
+                            <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={linkClass}>{footer.contact.whatsapp}</a></li>
                             <li><a href={`mailto:${contact.email}`} className={`${linkClass} break-all`}>{contact.email}</a></li>
+                            <li>
+                                <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                                    <address className="not-italic leading-[1.6]">{contact.address.lines.map((l) => <span key={l} className="block">{l}</span>)}</address>
+                                </a>
+                            </li>
+                            <li className="text-ivory-dim">{contact.hoursText}</li>
                         </ul>
-                        <ul className="mt-6 flex gap-2">
+                        <ul className="mt-6 flex flex-wrap gap-2">
                             {contact.socials.map(({ name, url }) => {
                                 const Icon = socialIcons[name];
                                 return (
@@ -139,9 +132,10 @@ const Footer: React.FC = () => {
 
             {/* Bottom bar */}
             <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
-                <div className="flex flex-col gap-3 border-t border-gold/15 py-6 text-xs text-ivory-dim md:flex-row md:items-center md:justify-between">
+                <div className="flex flex-col gap-3 border-t border-gold/15 pt-6 pb-[calc(1.5rem+var(--ck-bar))] text-xs text-ivory-dim md:flex-row md:items-center md:justify-between">
                     <p suppressHydrationWarning>&copy; {new Date().getFullYear()} {footer.copyright}</p>
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                    {/* Room on the right for the round WhatsApp button */}
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 md:pr-16">
                         <a href={contact.website.url} className="transition-colors hover:text-gold-light">{contact.website.label}</a>
                         {footer.legal.filter((l) => l.ready).map((l) => (
                             <Link key={l.name} to={l.page} className="transition-colors hover:text-gold-light">{l.name}</Link>

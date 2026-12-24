@@ -49,6 +49,17 @@ export function useGsap(
  */
 const ariaFor = (el: Element | null | undefined) => (el && /^H[1-6]$/.test(el.tagName) ? 'auto' : 'none');
 
+/**
+ * A line mask is only as tall as its line. Headlines are set tight, so the tails of letters like g, y and p would
+ * stay cut off: give each mask a little extra room below, taken back with a margin so nothing moves.
+ */
+export function openMasks(split: SplitText) {
+    (split.masks as HTMLElement[]).forEach((mask) => {
+        mask.style.paddingBottom = '0.16em';
+        mask.style.marginBottom = '-0.16em';
+    });
+}
+
 /** Lines slide up from behind a mask when the element scrolls into view. */
 export function revealLines(target: Element | string, { delay = 0, start = 'top 85%' } = {}) {
     const el = typeof target === 'string' ? document.querySelector(target) : target;
@@ -58,15 +69,17 @@ export function revealLines(target: Element | string, { delay = 0, start = 'top 
         mask: 'lines',
         aria: ariaFor(el),
         autoSplit: true,
-        onSplit: (self) =>
-            gsap.from(self.lines, {
-                yPercent: 110,
+        onSplit: (self) => {
+            openMasks(self);
+            return gsap.from(self.lines, {
+                yPercent: 125,
                 duration: 1.2,
                 ease: 'expo.out',
                 stagger: 0.08,
                 delay,
                 scrollTrigger: { trigger: self.elements[0], start, once: true },
-            }),
+            });
+        },
     });
 }
 
@@ -126,4 +139,19 @@ export function drawLine(target: Element | string, { start = 'top 90%', end = 't
         transformOrigin: 'left center',
         scrollTrigger: { trigger: target, start, end, scrub: true },
     });
+}
+
+/**
+ * The entrance shared by the plain pages (services, work, about, contact): the title's lines slide up, the intro
+ * follows, then each [data-block] lifts its [data-rise] pieces in as it scrolls into view.
+ */
+export function usePageMotion(root: RefObject<HTMLElement | null>, deps: DependencyList = []) {
+    useGsap(() => {
+        const q = gsap.utils.selector(root);
+        const [title] = q('[data-title]');
+        const intro = q('[data-intro]');
+        if (title) revealLines(title, { start: 'top 95%' });
+        if (intro.length) riseIn(intro, intro[0], { start: 'top 95%' });
+        q('[data-block]').forEach((block: Element) => riseIn(Array.from(block.querySelectorAll('[data-rise]')), block, { stagger: 0.05 }));
+    }, root, deps);
 }

@@ -64,7 +64,7 @@ const article: ArticleContent = {
             'Sending the presenting version to someone who was not in the room',
         ] },
         { type: 'tip', text: 'Read only the headlines of your slides, in order. If they tell the whole story on their own, the deck works.' },
-        { type: 'p', text: 'CK Studio designs commercial pitch decks for businesses and professional pitch decks for films, as part of our [design and branding](/services/design-and-branding/) work. [Send us your draft](/#enquiry) and we will shape the story and design.' },
+        { type: 'p', text: 'CK Studio designs commercial pitch decks for businesses and professional pitch decks for films, as part of our [design and branding](/services/design-and-branding/) work. [Send us your draft](/contact/) and we will shape the story and design.' },
         { type: 'p', text: 'Related guides: [how to trademark your logo in India](/blog/trademark-your-logo-india/).' },
     ],
     faqs: [

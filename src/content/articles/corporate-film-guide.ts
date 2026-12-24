@@ -67,7 +67,7 @@ const article: ArticleContent = {
             'Collect logos, photos of past projects and any data for graphics.',
         ] },
         { type: 'tip', text: 'Write down the one thing a viewer should believe about your company after watching. Cut every shot that does not help them believe it.' },
-        { type: 'p', text: 'CK Studio makes corporate films, brand films, investor videos and corporate documentaries as part of our [ad films and commercials](/services/ad-films-and-commercials/) work. See [how to choose a production company](/blog/how-to-choose-an-ad-film-production-company-hyderabad/) or [send us your brief](/#enquiry).' },
+        { type: 'p', text: 'CK Studio makes corporate films, brand films, investor videos and corporate documentaries as part of our [ad films and commercials](/services/ad-films-and-commercials/) work. See [how to choose a production company](/blog/how-to-choose-an-ad-film-production-company-hyderabad/) or [send us your brief](/contact/).' },
         { type: 'p', text: 'Related guides: [corporate training and safety videos](/blog/corporate-training-videos/), [CSR and NGO impact films](/blog/csr-and-ngo-impact-films/) and [event videography](/blog/event-videography-guide/).' },
     ],
     faqs: [

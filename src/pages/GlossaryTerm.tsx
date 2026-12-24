@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { gsap } from '../lib/smoothScroll';
 import { revealLines, riseIn, useGsap } from '../lib/motion';
 import { findTerm, glossaryPage } from '../content/glossary';
-import { mailtoUrl, whatsappUrl } from '../content/contact';
+import { whatsappUrl } from '../content/contact';
+import { WhatsAppIcon } from '../components/ui/SocialIcons';
 import { paths } from '../lib/paths';
 import SectionLabel from '../components/ui/SectionLabel';
 import NotFound from './NotFound';
@@ -83,8 +84,11 @@ const GlossaryTerm: React.FC = () => {
                             <h2 className="font-display text-3xl md:text-4xl font-normal text-ivory">{glossaryPage.cta.title}</h2>
                             <p className="mt-2 text-ivory-soft">{glossaryPage.cta.text}</p>
                             <div className="mt-7 flex flex-wrap gap-3">
-                                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="lux-btn px-6 py-3.5">{glossaryPage.cta.whatsapp}</a>
-                                <a href={mailtoUrl()} className="lux-btn-ghost px-6 py-3.5">{glossaryPage.cta.email}</a>
+                                <Link to={paths.contact} className="lux-btn px-6 py-3.5">{glossaryPage.cta.quote}</Link>
+                                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="lux-btn-ghost px-6 py-3.5">
+                                    <WhatsAppIcon aria-hidden="true" className="h-4 w-4" />
+                                    {glossaryPage.cta.whatsapp}
+                                </a>
                             </div>
                         </div>
                     </aside>

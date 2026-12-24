@@ -23,7 +23,11 @@ const pageModule = (url) => {
     if (url === '/blog/') return 'src/pages/Blog.tsx';
     if (url.startsWith('/blog/')) return 'src/pages/BlogPost.tsx';
     if (url === '/faq/') return 'src/pages/FAQ.tsx';
+    if (url === '/about/') return 'src/pages/AboutPage.tsx';
+    if (url === '/services/') return 'src/pages/ServicesPage.tsx';
     if (url.startsWith('/services/')) return 'src/pages/ServicePage.tsx';
+    if (url === '/work/') return 'src/pages/WorkPage.tsx';
+    if (url === '/contact/') return 'src/pages/ContactPage.tsx';
     if (url === '/privacy/' || url === '/terms/') return 'src/pages/LegalPage.tsx';
     if (url === '/glossary/') return 'src/pages/Glossary.tsx';
     if (url.startsWith('/glossary/')) return 'src/pages/GlossaryTerm.tsx';
@@ -90,8 +94,7 @@ for (const path of sitePaths()) {
 // GitHub Pages shows 404.html for any address that doesn't exist
 await savePage('/404/', '404.html');
 
-const today = new Date().toISOString().slice(0, 10);
-await writeFile(join(dist, 'sitemap.xml'), sitemapXml(today));
+await writeFile(join(dist, 'sitemap.xml'), sitemapXml());
 console.log(`  sitemap.xml with ${sitePaths().length} pages`);
 // A plain-text guide to the site for AI assistants (see llmsTxt in src/lib/seo.ts)
 await writeFile(join(dist, 'llms.txt'), await llmsTxt());

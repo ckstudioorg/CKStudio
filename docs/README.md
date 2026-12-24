@@ -4,6 +4,7 @@ Notes for the owner, the designer and whoever looks after the website. Nothing i
 
 | Document | What it is for |
 | --- | --- |
+| `GET_MORE_ENQUIRIES.md` | **Start here.** What to do outside the website to get enquiries, with messages ready to copy |
 | `SEO_SETUP_GUIDE.md` | Google and Bing setup steps, Google Business Profile and the monthly checklist |
 | `TESTIMONIAL_DRAFTS.md` | Draft testimonials to send to clients for approval (never publish as they are) |
 | `FONTS.md` | Where the website's fonts come from and their licence |
