@@ -5,7 +5,11 @@ import { getPageMeta, headTags, llmsTxt, normalizePath, rssXml, shareImage, site
 import { articles, articleText, coverImage, headingId, plainText, readingMinutes, type Article } from '../content/blog';
 import { loadAllArticles } from '../lib/loadArticle';
 import { servicePages } from '../content/servicePages';
-import { footer } from '../content/contact';
+import { enquiry, footer } from '../content/contact';
+import { faqs } from '../content/faq';
+import { contactPage } from '../content/mainPages';
+import { services } from '../content/services';
+import { watchable } from '../content/work';
 import { glossary } from '../content/glossary';
 import { briefBuilder, sizeChecker, toolList } from '../content/tools';
 import { teServices } from '../content/telugu';
@@ -19,8 +23,8 @@ beforeAll(async () => {
 describe('search engine details', () => {
     it('gives every page its own title and description', async () => {
         const metas = await Promise.all(sitePaths().map(getPageMeta));
-        // home, blog, FAQ + articles + services + 2 legal pages + glossary and its terms + tools + Telugu home and services
-        expect(metas).toHaveLength(3 + articles.length + servicePages.length + 2 + 1 + glossary.length + 1 + toolList.length + 1 + teServices.length);
+        // home, about, services, work, contact, blog, FAQ + articles + services + 2 legal pages + glossary and its terms + tools + Telugu home and services
+        expect(metas).toHaveLength(7 + articles.length + servicePages.length + 2 + 1 + glossary.length + 1 + toolList.length + 1 + teServices.length);
         expect(new Set(metas.map((m) => m.title)).size).toBe(metas.length);
         expect(new Set(metas.map((m) => m.description)).size).toBe(metas.length);
         for (const m of metas) {
@@ -65,13 +69,14 @@ describe('search engine details', () => {
     });
 
     it('lists every page in the sitemap', () => {
-        const xml = sitemapXml('2026-10-21');
+        const xml = sitemapXml();
         for (const path of sitePaths()) expect(xml).toContain(`<loc>https://ckstudio.org${path}</loc>`);
     });
 
     it('only links to pages and sections that exist', () => {
         const pages = new Set(sitePaths());
-        const homeSections = new Set(['enquiry', 'services', 'portfolio', 'about', 'contact']);
+        // Articles link to pages, not to home page sections: those pages answer more and carry a form
+        const homeSections = new Set<string>();
         const texts = (a: Article) => [
             a.answer ?? '',
             ...(a.keyPoints ?? []),
@@ -103,6 +108,29 @@ describe('search engine details', () => {
         }
         for (const page of [sizeChecker.guide.page, briefBuilder.guide.page]) if (!pages.has(page)) broken.push(`tools → ${page}`);
         expect(broken).toEqual([]);
+    });
+
+    it('keeps service pages consistent: their work, links, form choices and prices', () => {
+        const pages = new Set(sitePaths());
+        for (const p of servicePages) {
+            expect(enquiry.services, p.slug).toContain(p.need);
+            for (const title of p.work ?? []) expect(watchable.some((w) => w.title === title), `${p.slug} → ${title}`).toBe(true);
+            for (const o of p.offerings) if (o.page) expect(pages.has(`/services/${o.page}/`), `${p.slug} → ${o.page}`).toBe(true);
+            expect(pages.has(p.price.guide.page), `${p.slug} → ${p.price.guide.page}`).toBe(true);
+            expect(articles.filter((a) => a.service === p.slug || p.articles.includes(a.slug)).length, p.slug).toBeGreaterThanOrEqual(3);
+        }
+        for (const question of contactPage.faqs) expect(faqs.some((f) => f.question === question), question).toBe(true);
+        for (const s of services.list) for (const page of s.also ?? []) expect(pages.has(`/services/${page.slug}/`), page.slug).toBe(true);
+    });
+
+    it('describes the videos on the work page so Google can show them', async () => {
+        const meta = await getPageMeta('/work/');
+        const nodes = (meta.jsonLd[0] as { '@graph': { '@type': string; mainEntity?: { itemListElement: { item: Record<string, unknown> }[] } }[] })['@graph'];
+        const videos = nodes.find((n) => n['@type'] === 'CollectionPage')!.mainEntity!.itemListElement.map((i) => i.item);
+        expect(videos).toHaveLength(watchable.length);
+        for (const v of videos) {
+            for (const field of ['name', 'description', 'thumbnailUrl', 'uploadDate', 'duration', 'embedUrl']) expect(v[field], `${v.name}: ${field}`).toBeTruthy();
+        }
     });
 
     it('keeps glossary terms unique, defined and matched to real pages', () => {

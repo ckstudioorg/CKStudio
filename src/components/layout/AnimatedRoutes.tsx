@@ -19,7 +19,11 @@ const NotFound = lazy(() => import('../../pages/NotFound'));
 const Blog = lazy(() => import('../../pages/Blog'));
 const BlogPost = lazy(() => import('../../pages/BlogPost'));
 const FAQ = lazy(() => import('../../pages/FAQ'));
+const AboutPage = lazy(() => import('../../pages/AboutPage'));
+const ServicesPage = lazy(() => import('../../pages/ServicesPage'));
 const ServicePage = lazy(() => import('../../pages/ServicePage'));
+const WorkPage = lazy(() => import('../../pages/WorkPage'));
+const ContactPage = lazy(() => import('../../pages/ContactPage'));
 const LegalPage = lazy(() => import('../../pages/LegalPage'));
 const Glossary = lazy(() => import('../../pages/Glossary'));
 const GlossaryTerm = lazy(() => import('../../pages/GlossaryTerm'));
@@ -71,44 +75,14 @@ const AnimatedRoutes: React.FC = () => {
                         </>
                     </PageTransition>
                 } />
-                <Route path="/blog" element={
-                    <PageTransition>
-                        <>
-                            <div className="bg-noir text-ivory">
-                                <Header activeSection="blog" />
-                                <main id="main" tabIndex={-1} className="pt-16 md:pt-20 outline-none">
-                                    <Blog />
-                                </main>
-                                <Footer />
-                            </div>
-                        </>
-                    </PageTransition>
-                } />
-                <Route path="/blog/:slug" element={
-                    <PageTransition>
-                        <div className="bg-noir text-ivory">
-                            <Header activeSection="blog" />
-                            <main id="main" tabIndex={-1} className="pt-16 md:pt-20 outline-none">
-                                <BlogPost />
-                            </main>
-                            <Footer />
-                        </div>
-                    </PageTransition>
-                } />
-                <Route path="/faq" element={
-                    <PageTransition>
-                        <>
-                            <div className="bg-noir text-ivory">
-                                <Header activeSection="faq" />
-                                <main id="main" tabIndex={-1} className="pt-16 md:pt-20 outline-none">
-                                    <FAQ />
-                                </main>
-                                <Footer />
-                            </div>
-                        </>
-                    </PageTransition>
-                } />
+                <Route path="/blog" element={<SubPage active="blog"><Blog /></SubPage>} />
+                <Route path="/blog/:slug" element={<SubPage active="blog"><BlogPost /></SubPage>} />
+                <Route path="/faq" element={<SubPage active="faq"><FAQ /></SubPage>} />
+                <Route path="/about" element={<SubPage active="about"><AboutPage /></SubPage>} />
+                <Route path="/services" element={<SubPage active="services"><ServicesPage /></SubPage>} />
                 <Route path="/services/:slug" element={<SubPage active="services"><ServicePage /></SubPage>} />
+                <Route path="/work" element={<SubPage active="work"><WorkPage /></SubPage>} />
+                <Route path="/contact" element={<SubPage active="contact"><ContactPage /></SubPage>} />
                 <Route path="/privacy" element={<SubPage active=""><LegalPage slug="privacy" /></SubPage>} />
                 <Route path="/terms" element={<SubPage active=""><LegalPage slug="terms" /></SubPage>} />
                 <Route path="/glossary" element={<SubPage active=""><Glossary /></SubPage>} />

@@ -69,7 +69,7 @@ const article: ArticleContent = {
             'The payment schedule and the timeline',
             'Whether taxes such as GST are included',
         ] },
-        { type: 'p', text: 'At CK Studio we plan ad films end to end — script, AI or live production, editing, colour, VFX and final delivery — from Hyderabad. See our [ad films and commercials](/services/ad-films-and-commercials/) service, or [tell us about your project](/#enquiry) for a quote.' },
+        { type: 'p', text: 'At CK Studio we plan ad films end to end — script, AI or live production, editing, colour, VFX and final delivery — from Hyderabad. See our [ad films and commercials](/services/ad-films-and-commercials/) service, or [tell us about your project](/contact/) for a quote.' },
         { type: 'p', text: 'Related guides: [how to choose an ad film production company](/blog/how-to-choose-an-ad-film-production-company-hyderabad/), [celebrity ads: contracts and rules](/blog/celebrity-endorsement-ads-india/) and [art direction and set design for ads](/blog/art-direction-and-set-design-for-ads/).' },
     ],
     faqs: [

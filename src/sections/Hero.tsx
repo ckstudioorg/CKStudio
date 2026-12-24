@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { gsap, scrollToSection } from '../lib/smoothScroll';
+import { Link } from 'react-router-dom';
+import { gsap } from '../lib/smoothScroll';
 import { hero } from '../content/hero';
 import { LetterC, LetterK } from '../components/brand/LogoLetters';
 import wordmarkUrl from '../assets/hero/ck-wordmark.png';
@@ -261,7 +262,7 @@ const Hero: React.FC = () => {
 
     // Final hero layout: shown at the end of the logo animation (or straight away for reduced motion)
     const finalLayout = (
-        <div data-final-wrap className={`relative z-10 mx-auto flex max-w-[1600px] flex-col px-5 pb-6 pt-24 md:px-10 md:pb-8 md:pt-[min(7rem,14svh)] ${reduced ? 'min-h-svh' : 'h-full'}`}>
+        <div data-final-wrap className={`relative z-10 mx-auto flex max-w-[1600px] flex-col px-5 pb-[calc(1.5rem+var(--ck-bar))] pt-24 md:px-10 md:pb-8 md:pt-[min(7rem,14svh)] ${reduced ? 'min-h-svh' : 'h-full'}`}>
             <div data-final className="flex items-center justify-between text-[0.64rem] md:text-[0.7rem] uppercase tracking-[0.32em]">
                 <Badge />
                 <span className="hidden md:inline text-ivory-dim">{hero.scrollHint}</span>
@@ -299,18 +300,12 @@ const Hero: React.FC = () => {
                 <div className="flex shrink-0 flex-col gap-4 md:gap-5">
                 <p data-final data-hero-lede className="max-w-md text-sm md:text-[0.95rem] leading-relaxed text-ivory-soft">{hero.lede}</p>
                 <div data-final className="flex flex-wrap gap-3 sm:flex-nowrap">
-                    <button
-                        onClick={() => scrollToSection(hero.actions.primary.target)}
-                        className="lux-btn whitespace-nowrap px-6 py-3.5 md:px-8 md:py-4"
-                    >
+                    <Link to={hero.actions.primary.page} className="lux-btn whitespace-nowrap px-6 py-3.5 md:px-8 md:py-4">
                         {hero.actions.primary.label}
-                    </button>
-                    <button
-                        onClick={() => scrollToSection(hero.actions.secondary.target)}
-                        className="lux-btn-ghost whitespace-nowrap px-6 py-3.5 md:px-8 md:py-4"
-                    >
+                    </Link>
+                    <Link to={hero.actions.secondary.page} className="lux-btn-ghost whitespace-nowrap px-6 py-3.5 md:px-8 md:py-4">
                         {hero.actions.secondary.label}
-                    </button>
+                    </Link>
                 </div>
                 </div>
                 <dl data-final data-hero-stats className="grid grid-cols-3 gap-4 md:gap-6 border-t border-gold/20 pt-4 min-[1000px]:gap-0 min-[1000px]:border-0 min-[1000px]:pt-0">
@@ -371,7 +366,7 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Opening cue at the bottom: badge, then a line with a gold dot travelling down it */}
-                <div data-cue className="absolute inset-x-0 bottom-6 md:bottom-8 z-10 flex justify-center px-5">
+                <div data-cue className="absolute inset-x-0 bottom-[calc(1.25rem+var(--ck-bar))] md:bottom-8 z-10 flex justify-center px-5">
                     <div data-cue-inner className="flex flex-col items-center gap-4 text-center">
                         <Badge className="text-[0.6rem] tracking-[0.3em] uppercase md:text-[0.68rem] md:tracking-[0.34em]" />
                         <span aria-hidden="true" className="relative block h-12 w-px overflow-hidden bg-ivory/15 md:h-[min(4rem,6svh)]">

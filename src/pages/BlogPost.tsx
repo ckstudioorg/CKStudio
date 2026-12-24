@@ -5,13 +5,14 @@ import { revealLines, riseIn, useGsap } from '../lib/motion';
 import { articles, blogPage, headingId, readTime, type Block } from '../content/blog';
 import { formatDate } from '../lib/dates';
 import { findArticle, loadArticle } from '../lib/loadArticle';
-import { mailtoUrl, whatsappUrl } from '../content/contact';
+import { whatsappUrl } from '../content/contact';
 import { paths, siteOrigin } from '../lib/paths';
 import { alreadyOnScreen } from '../lib/prerendered';
 import ArticleCover from '../components/ui/ArticleCover';
 import RichText from '../components/ui/RichText';
 import ShareLinks from '../components/ui/ShareLinks';
 import { getServicePage } from '../content/servicePages';
+import { WhatsAppIcon } from '../components/ui/SocialIcons';
 
 const BackArrow = () => (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
@@ -128,6 +129,7 @@ const BlogPost: React.FC = () => {
     }
 
     const service = getServicePage(post.service);
+    const message = `Hi CK Studio! I read “${post.title}” on your website and want to discuss a project.`;
     // The next two articles in the same category (wrapping round), so every article is suggested by its
     // neighbours instead of everyone suggesting the same two; topped up from the same service if needed.
     const sameCategory = articles.filter((a) => a.category === post.category);
@@ -149,7 +151,7 @@ const BlogPost: React.FC = () => {
     };
 
     return (
-        <article ref={root} className="relative bg-noir text-ivory">
+        <article ref={root} data-whatsapp={message} className="relative bg-noir text-ivory">
             {/* Deep red light high on the right */}
             <div aria-hidden="true" className="lux-glow-top pointer-events-none absolute inset-x-0 top-0 h-[50rem]" style={{ background: 'radial-gradient(ellipse 45% 45% at 85% 12%, rgba(139,0,0,0.2), rgba(10,8,7,0) 72%)' }} />
 
@@ -189,6 +191,16 @@ const BlogPost: React.FC = () => {
                                 </ul>
                             )}
                         </section>
+                    )}
+
+                    {/* Readers who already know they want it done shouldn't have to scroll to the end */}
+                    {service && (
+                        <p className="mt-7 text-ivory-soft">
+                            {blogPage.readyNow.lead}{' '}
+                            <Link to={paths.contact} state={{ need: service.need }} className="text-gold-light underline decoration-gold/40 underline-offset-4 hover:decoration-gold">{blogPage.readyNow.quote}</Link>{' '}
+                            {blogPage.readyNow.or}{' '}
+                            <Link to={paths.service(service.slug)} className="text-gold-light underline decoration-gold/40 underline-offset-4 hover:decoration-gold">{service.name}</Link>.
+                        </p>
                     )}
 
                     {/* In this guide: jump links to each part (Google can show them as "Jump to" links) */}
@@ -255,14 +267,12 @@ const BlogPost: React.FC = () => {
                         <div className="relative">
                             <h2 className="font-display text-3xl md:text-4xl font-normal text-ivory">{blogPage.articleCta.title}</h2>
                             <p className="mt-2 text-ivory-soft">{blogPage.articleCta.text}</p>
-                            {service && (
-                                <p className="mt-4 text-ivory/85">
-                                    See how we handle it: <Link to={paths.service(service.slug)} className="text-gold-light underline decoration-gold/35 underline-offset-4 hover:decoration-gold">{service.name}</Link>
-                                </p>
-                            )}
                             <div className="mt-7 flex flex-wrap gap-3">
-                                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="lux-btn px-6 py-3.5">{blogPage.articleCta.whatsapp}</a>
-                                <a href={mailtoUrl()} className="lux-btn-ghost px-6 py-3.5">{blogPage.articleCta.email}</a>
+                                <Link to={paths.contact} state={service && { need: service.need }} className="lux-btn px-6 py-3.5">{blogPage.articleCta.quote}</Link>
+                                <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="lux-btn-ghost px-6 py-3.5">
+                                    <WhatsAppIcon aria-hidden="true" className="h-4 w-4" />
+                                    {blogPage.articleCta.whatsapp}
+                                </a>
                             </div>
                         </div>
                     </aside>

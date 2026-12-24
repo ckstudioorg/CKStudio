@@ -1,6 +1,7 @@
 /** Hero section content. Edit words here; the layout and logo animation live in src/sections/Hero.tsx. */
 export const hero = {
-    badge: 'AI-Powered Film Production Studio',
+    /** The only words on the opening screen: say what we do and where */
+    badge: 'Ad films & post-production, Hyderabad',
     /** Small cue shown in the opening frame, between the giant C and K. */
     scrollCue: 'Scroll',
     scrollHint: 'Scroll to explore',
@@ -12,8 +13,8 @@ export const hero = {
     /** Alt text for the logo's tagline image */
     tagline: 'Pre | Production | Post',
     actions: {
-        primary: { label: 'Explore Our Work', target: 'portfolio' },
-        secondary: { label: 'Start Your Project', target: 'contact' },
+        primary: { label: 'Explore Our Work', page: '/work/' },
+        secondary: { label: 'Get a Quote', page: '/contact/' },
     },
     stats: [
         { number: '150+', label: 'Projects Delivered' },

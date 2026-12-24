@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Form from '../components/contact/EnquiryForm';
 import { enquiry } from '../content/contact';
 
-const EnquiryForm = () => <MemoryRouter><Form /></MemoryRouter>;
+const EnquiryForm = ({ need }: { need?: string }) => <MemoryRouter><Form need={need} /></MemoryRouter>;
 const fill = (label: RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe('project enquiry form', () => {
@@ -26,11 +26,37 @@ describe('project enquiry form', () => {
         render(<EnquiryForm />);
         fill(/your name/i, 'Ravi Kumar');
         fill(/phone/i, '+91 98765 43210');
-        fireEvent.click(screen.getByLabelText('Commercials'));
+        fireEvent.click(screen.getByLabelText('Ad film'));
         fireEvent.click(screen.getByRole('button', { name: enquiry.send }));
         await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Ravi'));
         const body = JSON.parse(fetchMock.mock.calls[0][1].body);
-        expect(body).toMatchObject({ access_key: 'test-key', Name: 'Ravi Kumar', Services: 'Commercials' });
+        expect(body).toMatchObject({ access_key: 'test-key', Name: 'Ravi Kumar', Services: 'Ad film' });
+        // The email also says where the enquiry came from
+        expect(body['Sent from page']).toBe('/');
+        expect(body['First page opened']).toBe('/');
+        expect(body['Came from']).toMatch(/Not known/);
+    });
+
+    it('puts everything typed into the WhatsApp message instead, if the visitor prefers', () => {
+        render(<EnquiryForm need="AI ad film" />);
+        fill(/your name/i, 'Ravi Kumar');
+        fill(/phone/i, '9876543210');
+        fill(/tell us more/i, 'A 30-second ad for our new saree collection');
+        const link = screen.getByRole('link', { name: enquiry.whatsapp });
+        link.addEventListener('click', (e) => e.preventDefault());
+        fireEvent.click(link);
+        const message = decodeURIComponent(link.getAttribute('href')!);
+        expect(message).toContain('Name: Ravi Kumar');
+        expect(message).toContain('Services: AI ad film');
+        expect(message).toContain('new saree collection');
+        // Choices nobody changed are left out
+        expect(message).not.toContain('Budget');
+    });
+
+    it('ticks the service of the page it is on', () => {
+        render(<EnquiryForm need="VFX & CG" />);
+        expect(screen.getByLabelText('VFX & CG')).toBeChecked();
+        expect(screen.getByLabelText('Ad film')).not.toBeChecked();
     });
 
     it('shows a friendly message if sending fails', async () => {

@@ -4,9 +4,12 @@ export const services = {
     label: 'What We Do',
     title: { lead: 'AI-Powered', highlight: 'Services' },
     intro: 'Ad films, movie post-production, design, social media and VFX — under one roof in Hyderabad, with AI built into every stage.',
+    all: 'See all services',
     list: [
         {
             slug: 'ad-films-and-commercials',
+            /** Services in this row that have a page of their own */
+            also: [{ name: 'AI Ad Films', slug: 'ai-ad-films' }, { name: 'Corporate & Industrial Films', slug: 'corporate-and-industrial-films' }],
             title: 'Commercials',
             description: 'AI-assisted commercial production from scripting to final execution.',
             items: ['AI Ad Films — from scripting to final execution, entirely using AI software', 'TVC', 'Creative Designing', 'AI Photoshoot & Product Shoot', 'Corporate Films', 'Industrial Films', 'Brand Films', 'Investor Videos', 'Training Content', 'Corporate Documentaries'],
@@ -19,6 +22,7 @@ export const services = {
         },
         {
             slug: 'movie-post-production',
+            also: [{ name: 'Lyrical & Music Videos', slug: 'lyrical-videos' }],
             title: 'Movie Works',
             description: 'Complete movie publicity, pitch, edit, pre-look, and post-production support.',
             items: ['Movie Publicity Designs', 'Teaser & Trailer Works', 'Pre- and Post-Credit Design', 'Lyrical Videos', 'Professional Movie Pitch Deck (for producers, investors, exhibitors, and digital partners)', 'Movie Editing', 'AI Pre-Looks for Movies', 'AI Pre-Teaser for Movies', 'DI / Color Correction', 'DCP Outputs', 'Post-Production Supervision'],
@@ -35,7 +39,7 @@ export const services = {
             description: 'Product videos, AI compositing, CGI enhancements, and animated brand assets.',
             items: ['Product Videos', 'Lyrical Videos', 'AI Compositing', 'CGI Enhancements', 'Logo Animation'],
         },
-    ],
+    ] as { slug: string; also?: { name: string; slug: string }[]; title: string; description: string; items: string[] }[],
 };
 
 export const process = {

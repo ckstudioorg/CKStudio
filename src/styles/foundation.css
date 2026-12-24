@@ -94,6 +94,17 @@
 @layer base {
   html {
     background: var(--color-noir);
+    /* Height of the contact bar at the bottom of phone screens (components/ui/ContactBar.tsx); 0 where there is none */
+    --ck-bar: 0px;
+  }
+  @media (max-width: 47.99rem) {
+    html { --ck-bar: calc(3.75rem + 1px + env(safe-area-inset-bottom, 0px)); }
+  }
+
+  /* The contact bar steps aside while someone types in the enquiry form, or it would sit on top of the keyboard */
+  html:has([data-enquiry-card] :is(input:not([type='checkbox']), select, textarea):focus) [data-contact-bar] {
+    translate: 0 110%;
+    visibility: hidden;
   }
 
   body {

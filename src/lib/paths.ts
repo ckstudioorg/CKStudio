@@ -7,10 +7,14 @@ export const siteOrigin = 'https://ckstudio.org';
 
 export const paths = {
     home: '/',
-    blog: '/blog/',
-    faq: '/faq/',
-    post: (slug: string) => `/blog/${slug}/`,
+    about: '/about/',
+    services: '/services/',
     service: (slug: string) => `/services/${slug}/`,
+    work: '/work/',
+    contact: '/contact/',
+    blog: '/blog/',
+    post: (slug: string) => `/blog/${slug}/`,
+    faq: '/faq/',
     legal: (slug: string) => `/${slug}/`,
     glossary: '/glossary/',
     term: (slug: string) => `/glossary/${slug}/`,

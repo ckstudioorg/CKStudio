@@ -17,7 +17,7 @@ const sectionClass = 'mt-20 md:mt-28 border-t border-gold/15 pt-12 md:pt-16';
 
 const Diamond: React.FC = () => <span aria-hidden="true" className="mt-[0.85em] h-[6px] w-[6px] shrink-0 rotate-45 bg-gold/80" />;
 
-const ContactPanel: React.FC = () => (
+const ContactPanel: React.FC<{ message: string }> = ({ message }) => (
     <aside className="lux-panel relative mt-20 md:mt-28 overflow-hidden p-8 md:p-12">
         <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 70% at 100% 0%, rgba(139,0,0,0.28), rgba(139,0,0,0) 70%)' }} />
         <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 md:inset-3 border border-gold/10" />
@@ -26,7 +26,7 @@ const ContactPanel: React.FC = () => (
                 <h2 className={h2Class}>{teUi.contactTitle}</h2>
                 <p className="mt-4 leading-[1.9] text-ivory-soft">{teUi.contactText}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                    <a href={whatsappUrl(teUi.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="lux-btn px-6 py-3.5">{teUi.whatsapp}</a>
+                    <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="lux-btn px-6 py-3.5">{teUi.whatsapp}</a>
                     <a href={`tel:${contact.phone.tel}`} className="lux-btn-ghost px-6 py-3.5">{teUi.call}</a>
                     <a href={`mailto:${contact.email}`} className="lux-btn-ghost px-6 py-3.5">{teUi.email}</a>
                 </div>
@@ -53,9 +53,10 @@ const Telugu: React.FC = () => {
     }, root, [slug]);
 
     if (slug && !service) return <NotFound />;
+    const message = service ? `నమస్తే! “${service.name}” గురించి వివరాలు, కోట్ కావాలి.` : teUi.whatsappMessage;
 
     return (
-        <div ref={root} lang={teUi.lang} style={teFont} className="relative bg-noir text-ivory [&_.lux-label]:text-sm [&_.lux-label]:tracking-normal">
+        <div ref={root} data-whatsapp={message} lang={teUi.lang} style={teFont} className="relative bg-noir text-ivory [&_.lux-label]:text-sm [&_.lux-label]:tracking-normal">
             <div aria-hidden="true" className="lux-glow-top pointer-events-none absolute inset-x-0 top-0 h-[50rem]" style={{ background: 'radial-gradient(ellipse 42% 42% at 14% 14%, rgba(139,0,0,0.22), rgba(10,8,7,0) 72%)' }} />
 
             <div className="relative mx-auto max-w-[1600px] px-5 md:px-10 pt-16 md:pt-24 pb-28 md:pb-40">
@@ -78,6 +79,7 @@ const Telugu: React.FC = () => {
                                     <li key={o.title} className="border-t border-gold/15 pt-5">
                                         <h3 className="text-xl font-medium leading-[1.5] text-gold-light">{o.title}</h3>
                                         <p className="mt-2 leading-[1.9] text-ivory-soft">{o.text}</p>
+                                        {o.page && <Link to={paths.teService(o.page)} className="mt-2 inline-block py-1 text-gold-light underline decoration-gold/35 underline-offset-4 hover:decoration-gold">{teUi.more}</Link>}
                                     </li>
                                 ))}
                             </ul>
@@ -176,7 +178,7 @@ const Telugu: React.FC = () => {
                     </>
                 )}
 
-                <ContactPanel />
+                <ContactPanel message={message} />
             </div>
         </div>
     );

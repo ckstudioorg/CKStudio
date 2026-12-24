@@ -1,93 +1,14 @@
 import React, { useRef } from 'react';
-import { gsap } from '../lib/smoothScroll';
+import { Link } from 'react-router-dom';
+import { gsap, scrollToSection } from '../lib/smoothScroll';
 import { revealLines, riseIn, useGsap } from '../lib/motion';
-import { scrollToSection } from '../lib/smoothScroll';
-import { portfolio, type WorkItem } from '../content/work';
+import { paths } from '../lib/paths';
+import { portfolio } from '../content/work';
 import SectionLabel from '../components/ui/SectionLabel';
-import Logo from '../components/brand/Logo';
+import VideoCard, { stillFor, videoRow } from '../components/ui/VideoCard';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const groupId = (group: string) => `work-${group.toLowerCase()}`;
-const thumbnailFor = (work: WorkItem) => work.image ?? (work.youtubeId ? `https://img.youtube.com/vi/${work.youtubeId}/hqdefault.jpg` : null);
-
-const ArrowUpRight: React.FC<{ className?: string }> = ({ className = '' }) => (
-    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className={className}>
-        <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-);
-
-/** Fine gold corner marks, like a camera viewfinder */
-const Viewfinder: React.FC = () => (
-    <>
-        <span aria-hidden="true" className="absolute left-3 top-3 h-4 w-4 border-l border-t border-gold/45" />
-        <span aria-hidden="true" className="absolute right-3 top-3 h-4 w-4 border-r border-t border-gold/45" />
-        <span aria-hidden="true" className="absolute bottom-3 left-3 h-4 w-4 border-b border-l border-gold/45" />
-        <span aria-hidden="true" className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-gold/45" />
-    </>
-);
-
-const WorkCard: React.FC<{ work: WorkItem }> = ({ work }) => {
-    const thumb = thumbnailFor(work);
-    const media = (
-        <div data-thumb className="relative aspect-video overflow-hidden bg-noir-3">
-            {thumb ? (
-                <>
-                    <img
-                        src={thumb}
-                        alt={work.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full scale-[1.04] object-cover brightness-[0.82] saturate-[0.9] transition-[scale,filter] duration-[1200ms] ease-cinema group-hover:scale-[1.1] group-hover:brightness-100 group-hover:saturate-100"
-                    />
-                    {/* Soft shadow from below and a fine gold frame that brightens on hover */}
-                    <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-noir/70 via-noir/0 to-noir/0 transition-opacity duration-700 group-hover:opacity-50" />
-                    <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-gold/20 transition-[box-shadow] duration-700 group-hover:ring-gold/50" />
-                    {/* Gold play ring grows in on hover */}
-                    <span aria-hidden="true" className="absolute left-1/2 top-1/2 flex h-16 w-16 md:h-20 md:w-20 -translate-x-1/2 -translate-y-1/2 scale-0 items-center justify-center rounded-full border border-gold/70 bg-noir/55 text-gold-light backdrop-blur-sm transition-transform duration-700 ease-cinema group-hover:scale-100">
-                        <svg viewBox="0 0 24 24" className="ml-1 h-5 w-5 md:h-6 md:w-6">
-                            <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
-                        </svg>
-                    </span>
-                </>
-            ) : (
-                <div
-                    className="relative flex h-full flex-col items-center justify-center gap-4 text-center ring-1 ring-inset ring-gold/15"
-                    style={{ background: 'radial-gradient(ellipse 80% 75% at 50% 40%, #1d1613 0%, #0d0a09 75%)' }}
-                >
-                    <Viewfinder />
-                    <Logo className="h-8 md:h-10 text-gold/30" />
-                    <span className="lux-label text-gold/60">{portfolio.comingSoon}</span>
-                </div>
-            )}
-        </div>
-    );
-
-    return (
-        <article data-card className="group">
-            {work.url ? (
-                <a href={work.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="block">
-                    {media}
-                </a>
-            ) : media}
-            <div className="mt-6">
-                <p className="lux-label">{work.category}</p>
-                <h4 className="mt-2.5 font-display text-[1.55rem] md:text-[1.75rem] font-normal leading-[1.15] text-ivory transition-colors duration-500 group-hover:text-gold-light">{work.title}</h4>
-                {work.url && (
-                    <a
-                        href={work.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/watch mt-4 inline-flex items-center gap-2 text-[0.66rem] font-medium uppercase tracking-[0.24em] text-gold-light"
-                    >
-                        <span className="underline decoration-gold/30 underline-offset-[6px] transition-colors duration-500 group-hover/watch:decoration-gold">Watch Project</span>
-                        <ArrowUpRight className="h-3 w-3 transition-transform duration-500 ease-cinema group-hover/watch:-translate-y-0.5 group-hover/watch:translate-x-0.5" />
-                        <span className="sr-only">: {work.title} (opens YouTube)</span>
-                    </a>
-                )}
-            </div>
-        </article>
-    );
-};
 
 const Portfolio: React.FC = () => {
     const root = useRef<HTMLElement>(null);
@@ -99,7 +20,7 @@ const Portfolio: React.FC = () => {
         q('[data-group]').forEach((group: Element) => {
             revealLines(group.querySelector('[data-group-title]')!);
             const cards = gsap.utils.toArray<HTMLElement>(group.querySelectorAll('[data-card]'));
-            riseIn(cards, group.querySelector('[data-grid]')!, { stagger: 0.1, start: 'top 85%' });
+            if (cards.length) riseIn(cards, group.querySelector('[data-grid]')!, { stagger: 0.1, start: 'top 85%' });
             // Thumbnails open like a curtain as they arrive
             cards.forEach((card) => {
                 gsap.fromTo(card.querySelector('[data-thumb]'), { clipPath: 'inset(0% 0% 100% 0%)' }, {
@@ -145,23 +66,38 @@ const Portfolio: React.FC = () => {
                 <div className="mt-20 md:mt-28 space-y-28 md:space-y-36">
                     {portfolio.groups.map((group) => {
                         const items = portfolio.works.filter((w) => w.group === group);
+                        const shown = items.filter(stillFor);
+                        const named = items.filter((w) => !stillFor(w));
                         return (
                             <section key={group} id={groupId(group)} data-group aria-labelledby={`${groupId(group)}-title`} className="scroll-mt-28">
                                 <div className="flex items-end justify-between gap-6 border-b border-gold/25 pb-5">
                                     <h3 id={`${groupId(group)}-title`} data-group-title className="font-display font-normal text-headline">{group}</h3>
                                     <span aria-hidden="true" className="pb-1 font-display text-lg md:text-2xl italic lining-nums text-gold-light/80">({pad(items.length)})</span>
                                 </div>
-                                <div data-grid className="mt-10 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-                                    {items.map((work) => <WorkCard key={work.title} work={work} />)}
+                                {shown.length > 0 && (
+                                    <div data-grid className={`mt-10 ${videoRow.list}`}>
+                                        {shown.map((work) => <VideoCard key={work.title} work={work} heading="h4" sizes={videoRow.sizes} className={videoRow.item} />)}
+                                    </div>
+                                )}
+                                {/* Projects without a picture or video yet: by name, no empty boxes */}
+                                <div className="mt-12 flex flex-col gap-x-10 gap-y-2 md:flex-row md:items-baseline">
+                                    {shown.length > 0 && named.length > 0 && <h4 className="shrink-0 text-ivory-dim">{portfolio.also}</h4>}
+                                    <ul className={`flex flex-wrap items-center gap-x-4 gap-y-1.5 font-display leading-[1.35] text-ivory ${shown.length > 0 ? 'text-[1.35rem] md:text-[1.6rem]' : 'text-[1.7rem] md:text-[2.4rem]'}`}>
+                                        {named.map((work) => (
+                                            <li key={work.title} className="flex items-center gap-4">
+                                                {work.title}
+                                                <span aria-hidden="true" className="h-[5px] w-[5px] shrink-0 rotate-45 bg-gold/70" />
+                                            </li>
+                                        ))}
+                                        <li className="italic text-ivory-soft">{portfolio.more}</li>
+                                    </ul>
                                 </div>
-                                <p className="mt-12 flex items-center gap-4 font-display text-lg italic text-ivory-soft">
-                                    <span aria-hidden="true" className="h-px w-10 md:w-16 bg-gradient-to-r from-gold/60 to-transparent" />
-                                    {portfolio.more}
-                                </p>
                             </section>
                         );
                     })}
                 </div>
+
+                <Link to={paths.work} className="lux-btn-ghost mt-20 px-8 py-4 md:mt-28">{portfolio.all}</Link>
             </div>
         </section>
     );

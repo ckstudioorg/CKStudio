@@ -1,10 +1,10 @@
 import React, { useRef } from 'react';
 import { SplitText } from 'gsap/SplitText';
 import { gsap, scrollToSection } from '../lib/smoothScroll';
-import { revealLines, riseIn, useGsap } from '../lib/motion';
+import { openMasks, revealLines, riseIn, useGsap } from '../lib/motion';
 import { contact, cta, enquiry, getInTouch, whatsappUrl } from '../content/contact';
 import SectionLabel from '../components/ui/SectionLabel';
-import EnquiryForm from '../components/contact/EnquiryForm';
+import { EnquiryCard } from '../components/contact/EnquiryPanel';
 import { FacebookIcon, InstagramIcon, TwitterIcon, YoutubeIcon } from '../components/ui/SocialIcons';
 
 const socialIcons: Record<string, React.FC<React.SVGProps<SVGSVGElement>>> = {
@@ -22,6 +22,7 @@ const ArrowUpRight: React.FC<{ className?: string }> = ({ className = '' }) => (
 
 const rows = [
     { label: 'Phone', value: contact.phone.display, href: `tel:${contact.phone.tel}`, external: false },
+    { label: 'WhatsApp', value: getInTouch.whatsapp, href: whatsappUrl(), external: true },
     { label: 'Email', value: contact.email, href: `mailto:${contact.email}`, external: false },
     { label: 'Address', value: contact.address.lines.join(' '), lines: contact.address.lines, href: contact.mapsUrl, external: true },
 ];
@@ -51,8 +52,9 @@ const Contact: React.FC = () => {
             autoSplit: true,
             onSplit: (self) => {
                 self.words.forEach((word) => { if (word.closest('em')) word.classList.add('lux-foil'); });
+                openMasks(self);
                 return gsap.from(self.words, {
-                    yPercent: 120,
+                    yPercent: 135,
                     rotate: 4,
                     ease: 'none',
                     stagger: 0.12,
@@ -116,13 +118,7 @@ const Contact: React.FC = () => {
                         <p data-enquiry-in className="mt-5 max-w-sm text-base md:text-lg leading-[1.8] text-ivory-soft">{enquiry.intro}</p>
                     </div>
                     <div data-enquiry-in className="md:col-span-8">
-                        {/* The form sits on a lacquered panel with a fine inner gold frame */}
-                        <div className="lux-panel relative p-6 sm:p-8 md:p-12">
-                            <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 md:inset-3 border border-gold/10" />
-                            <div className="relative">
-                                <EnquiryForm />
-                            </div>
-                        </div>
+                        <EnquiryCard />
                     </div>
                 </div>
 

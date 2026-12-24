@@ -56,7 +56,7 @@ const article: ArticleContent = {
         },
         { type: 'p', text: 'Many brands use both: an agency for strategy and media, and a studio for production and post-production. If you already know your message and channels, going directly to a studio is usually simpler.' },
         { type: 'tip', text: 'Before the first call, write one sentence about who the ad is for and what they should do after watching it. Studios can then pitch ideas that fit you instead of generic ones.' },
-        { type: 'p', text: 'CK Studio is a pre- and post-production studio in IDA Jeedimetla, Hyderabad, making [ad films and commercials](/services/ad-films-and-commercials/), [movie post-production](/services/movie-post-production/) and [VFX and CG](/services/vfx-and-cg/) under one roof. [Send us your brief](/#enquiry) and we will suggest options for your budget.' },
+        { type: 'p', text: 'CK Studio is a pre- and post-production studio in IDA Jeedimetla, Hyderabad, making [ad films and commercials](/services/ad-films-and-commercials/), [movie post-production](/services/movie-post-production/) and [VFX and CG](/services/vfx-and-cg/) under one roof. [Send us your brief](/contact/) and we will suggest options for your budget.' },
     ],
     faqs: [
         { q: 'How many production houses should I get quotes from?', a: 'Two or three is enough. Send each the same written brief and deliverables list so the quotes can be compared fairly.' },
